@@ -1,23 +1,27 @@
 import { useEffect } from 'react';
-import { Clock, Home, Search, Settings, Star, X } from 'lucide-react';
-import type { ParsedRoute } from '../../types/tool';
+import { Home, LayoutGrid, Search, Settings, Star, X } from 'lucide-react';
+import type { LocaleCode, ParsedRoute } from '../../types/tool';
 import { useT } from '../../i18n';
 import { Sidebar } from './Sidebar';
 
 export interface MobileNavProps {
   open: boolean;
   route: ParsedRoute;
+  onOpenDrawer: () => void;
   onClose: () => void;
   onNavigate: (canonicalPath: string) => void;
   onOpenSearch: () => void;
+  onChangeLocale: (locale: LocaleCode) => void;
 }
 
 export function MobileNav({
   open,
   route,
+  onOpenDrawer,
   onClose,
   onNavigate,
-  onOpenSearch
+  onOpenSearch,
+  onChangeLocale
 }: MobileNavProps) {
   const { t } = useT();
 
@@ -32,8 +36,8 @@ export function MobileNav({
 
   const navItems = [
     { kind: 'home', path: '/', label: t('nav.home'), icon: Home },
+    { kind: 'tools', path: '', label: t('nav.toolsHeading'), icon: LayoutGrid },
     { kind: 'search', path: '', label: t('topBar.searchHint'), icon: Search },
-    { kind: 'recent', path: '/recent/', label: t('nav.recent'), icon: Clock },
     { kind: 'favorites', path: '/favorites/', label: t('nav.favorites'), icon: Star },
     { kind: 'settings', path: '/settings/', label: t('nav.settings'), icon: Settings }
   ] as const;
@@ -48,7 +52,7 @@ export function MobileNav({
             aria-hidden="true"
           />
           <div
-            className="relative z-10 w-[296px] max-w-[85vw] h-full bg-[var(--bg-subtle)] flex flex-col rounded-e-3xl overflow-hidden"
+            className="relative z-10 w-[300px] max-w-[86vw] h-full bg-[var(--bg-subtle)] flex flex-col rounded-e-3xl overflow-hidden"
             style={{ boxShadow: 'var(--shadow-lg)' }}
           >
             <button
@@ -63,6 +67,7 @@ export function MobileNav({
               route={route}
               onNavigate={onNavigate}
               onOpenSearch={onOpenSearch}
+              onChangeLocale={onChangeLocale}
               compactDrawer
               onCloseDrawer={onClose}
             />
@@ -73,18 +78,32 @@ export function MobileNav({
       {/* Material 3 Bottom Navigation Bar */}
       <nav
         aria-label="Mobile quick navigation"
-        className="lg:hidden fixed bottom-0 inset-x-0 z-30 bg-[var(--surface)]/95 backdrop-blur-md flex items-center justify-around py-1.5 px-2"
-        style={{ borderBlockStart: 'var(--border)' }}
+        className="lg:hidden fixed bottom-0 inset-x-0 z-30 bg-[var(--surface)]/95 backdrop-blur-md flex items-center justify-around py-1.5 px-1"
+        style={{
+          borderBlockStart: 'var(--border)',
+          paddingBottom: 'max(0.375rem, env(safe-area-inset-bottom))'
+        }}
       >
         {navItems.map((item) => {
           const Icon = item.icon;
-          const active = item.kind !== 'search' && route.kind === item.kind;
+          const active =
+            (item.kind === 'tools' && (route.kind === 'category' || route.kind === 'tool')) ||
+            (item.kind !== 'search' && item.kind !== 'tools' && route.kind === item.kind);
+          const handleClick = () => {
+            if (item.kind === 'search') {
+              onOpenSearch();
+            } else if (item.kind === 'tools') {
+              onOpenDrawer();
+            } else {
+              onNavigate(item.path);
+            }
+          };
           return (
             <button
               key={item.kind}
               type="button"
-              onClick={() => (item.kind === 'search' ? onOpenSearch() : onNavigate(item.path))}
-              className="flex flex-col items-center gap-0.5 px-2 py-1 text-[11px] font-medium cursor-pointer min-w-[56px]"
+              onClick={handleClick}
+              className="flex flex-col items-center gap-0.5 px-1.5 py-1 text-[11px] font-medium cursor-pointer min-w-[56px] max-w-[76px]"
               style={{
                 color: active ? 'var(--primary)' : 'var(--ink-muted)'
               }}
@@ -98,7 +117,9 @@ export function MobileNav({
               >
                 <Icon className="w-4 h-4" aria-hidden="true" />
               </span>
-              <span className={active ? 'font-semibold' : ''}>{item.label}</span>
+              <span className={`truncate max-w-full ${active ? 'font-semibold' : ''}`}>
+                {item.label}
+              </span>
             </button>
           );
         })}

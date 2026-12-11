@@ -3,6 +3,7 @@ import {
   ChevronDown,
   ChevronRight,
   Clock,
+  Globe,
   GraduationCap,
   Home,
   Mail,
@@ -13,8 +14,8 @@ import {
   ShieldCheck,
   Star
 } from 'lucide-react';
-import type { CategoryId, ParsedRoute } from '../../types/tool';
-import { useT } from '../../i18n';
+import type { CategoryId, LocaleCode, ParsedRoute } from '../../types/tool';
+import { SUPPORTED_LOCALES, useT } from '../../i18n';
 import { setSidebarCollapsed, usePreferences } from '../../state/preferences';
 import { CATEGORY_METAS, getToolsByCategory } from '../../tools/registry';
 import { resolveAssetUrl } from '../../utils/assets';
@@ -24,6 +25,7 @@ export interface SidebarProps {
   route: ParsedRoute;
   onNavigate: (canonicalPath: string) => void;
   onOpenSearch: () => void;
+  onChangeLocale?: (locale: LocaleCode) => void;
   compactDrawer?: boolean;
   onCloseDrawer?: () => void;
 }
@@ -32,10 +34,11 @@ export function Sidebar({
   route,
   onNavigate,
   onOpenSearch,
+  onChangeLocale,
   compactDrawer = false,
   onCloseDrawer
 }: SidebarProps) {
-  const { t, toolMeta } = useT();
+  const { t, locale, toolMeta } = useT();
   const { sidebarCollapsed } = usePreferences();
   const collapsed = !compactDrawer && sidebarCollapsed;
 
@@ -300,6 +303,27 @@ export function Sidebar({
         className="p-3 space-y-1 shrink-0 bg-[var(--bg-subtle)]"
         style={{ borderBlockStart: 'var(--border)' }}
       >
+        {compactDrawer && onChangeLocale && (
+          <label className="w-full flex items-center gap-2.5 px-3 py-2 mb-1 text-xs font-medium bg-[var(--surface)] rounded-full border border-[var(--border-color)] cursor-pointer">
+            <Globe className="w-3.5 h-3.5 shrink-0 text-[var(--primary)]" aria-hidden="true" />
+            <select
+              aria-label={t('topBar.languageLabel')}
+              value={locale}
+              onChange={(e) => {
+                onChangeLocale(e.target.value as LocaleCode);
+                onCloseDrawer?.();
+              }}
+              className="w-full bg-transparent text-xs font-medium focus:outline-none cursor-pointer"
+            >
+              {SUPPORTED_LOCALES.map((loc) => (
+                <option key={loc.code} value={loc.code}>
+                  {loc.code.toUpperCase()} · {loc.nativeName}
+                </option>
+              ))}
+            </select>
+          </label>
+        )}
+
         <a
           href="https://x.com/arorabuilds"
           target="_blank"

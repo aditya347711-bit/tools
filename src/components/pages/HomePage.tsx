@@ -96,14 +96,14 @@ export function HomePage({
             </div>
           )}
 
-          {/* Quick Category Pills */}
-          <div className="flex flex-wrap items-center justify-center gap-2 pt-1">
-            {CATEGORY_METAS.slice(0, 6).map((cat) => (
+          {/* Quick Category Pills (swipeable strip on phones, centered wrap on desktop) */}
+          <div className="flex sm:flex-wrap sm:justify-center gap-2 overflow-x-auto no-scrollbar -mx-4 px-4 sm:mx-0 sm:px-0 py-1">
+            {CATEGORY_METAS.map((cat) => (
               <button
                 key={cat.id}
                 type="button"
                 onClick={() => onNavigate(`/${cat.id}/`)}
-                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-medium bg-[var(--surface)] border border-[var(--border-color)] hover:bg-[var(--surface-hover)] hover:border-[var(--border-strong)] cursor-pointer transition-colors"
+                className="shrink-0 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-medium bg-[var(--surface)] border border-[var(--border-color)] hover:bg-[var(--surface-hover)] hover:border-[var(--border-strong)] cursor-pointer transition-colors"
               >
                 <span
                   className="w-4 h-4 rounded-full inline-flex items-center justify-center"
@@ -171,12 +171,12 @@ export function HomePage({
               <p className="text-sm text-[var(--ink-muted)]">{t('home.dropSubtitle')}</p>
             </div>
 
-            <div className="flex flex-wrap items-center justify-between gap-3 pt-1">
-              <div className="flex flex-wrap items-center gap-2.5">
+            <div className="flex flex-col sm:flex-row sm:flex-wrap sm:items-center justify-between gap-3 pt-1">
+              <div className="flex flex-col xs:flex-row sm:flex-row flex-wrap items-stretch sm:items-center gap-2.5">
                 <button
                   type="button"
                   onClick={() => fileInputRef.current?.click()}
-                  className="px-5 py-2.5 text-sm g-btn-primary"
+                  className="px-5 py-2.5 text-sm g-btn-primary w-full sm:w-auto"
                 >
                   {t('home.chooseFile')}
                 </button>
@@ -184,7 +184,7 @@ export function HomePage({
                 <button
                   type="button"
                   onClick={onTriggerPaste}
-                  className="px-4 py-2.5 text-sm g-btn-outlined"
+                  className="px-4 py-2.5 text-sm g-btn-outlined w-full sm:w-auto"
                 >
                   <ClipboardPaste className="w-4 h-4 text-[var(--ink-muted)]" aria-hidden="true" />
                   <span>{t('home.pasteBtn')}</span>

@@ -485,8 +485,93 @@ dialog.jk-dialog:not([open]) {
   pointer-events: none;
 }
 
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+/* Unify tool-internal brutalist shadow/border helpers into Material 3 */
+.jk-main-column [class*="shadow-[2px_2px_0"],
+.jk-main-column [class*="shadow-[3px_3px_0"],
+.jk-main-column [class*="shadow-[4px_4px_0"],
+.jk-main-column [class*="shadow-[6px_6px_0"] {
+  box-shadow: var(--shadow-sm) !important;
+}
+
+.jk-main-column .jk-tactile-sm[class*="border-[#111111]"],
+.jk-main-column .jk-tactile[class*="border-[#111111]"] {
+  border-color: var(--border-color) !important;
+}
+
 @media (max-width: 1023px) {
   .jk-sidebar {
     display: none;
+  }
+}
+
+/* Mobile-First Touch & Overflow Safety (< 640px) */
+@media (max-width: 639px) {
+  .jk-app-shell,
+  .jk-main-column {
+    max-width: 100vw;
+    overflow-x: clip;
+  }
+
+  .jk-topbar {
+    padding-inline: 0.75rem;
+    padding-block: 0.5rem;
+    min-height: 56px;
+  }
+
+  dialog.jk-dialog {
+    width: calc(100vw - 1rem);
+    max-width: calc(100vw - 1rem);
+    max-height: 88dvh;
+    border-radius: 20px;
+  }
+
+  .jk-input,
+  .jk-select {
+    font-size: 16px;
+    min-height: 42px;
+  }
+
+  .jk-main-column input[type="text"],
+  .jk-main-column input[type="search"],
+  .jk-main-column input[type="number"],
+  .jk-main-column input[type="email"],
+  .jk-main-column input[type="url"],
+  .jk-main-column select,
+  .jk-main-column textarea {
+    font-size: 16px;
+    max-width: 100%;
+  }
+
+  .jk-main-column .jk-surface {
+    border-radius: 14px;
+  }
+
+  .jk-main-column [class*="min-w-[2"],
+  .jk-main-column [class*="min-w-[3"],
+  .jk-main-column [class*="w-52"],
+  .jk-main-column [class*="w-64"] {
+    min-width: 0;
+    max-width: 100%;
+  }
+
+  .jk-main-column [class*="min-h-[540px]"],
+  .jk-main-column [class*="min-h-[500px]"],
+  .jk-main-column [class*="min-h-[480px]"] {
+    min-height: 320px;
+  }
+
+  .jk-main-column table {
+    display: block;
+    max-width: 100%;
+    overflow-x: auto;
   }
 }

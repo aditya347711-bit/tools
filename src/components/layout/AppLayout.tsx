@@ -64,9 +64,11 @@ export function AppLayout({
       <MobileNav
         open={mobileMenuOpen}
         route={route}
+        onOpenDrawer={() => setMobileMenuOpen(true)}
         onClose={() => setMobileMenuOpen(false)}
         onNavigate={onNavigate}
         onOpenSearch={onOpenCommandPalette}
+        onChangeLocale={onChangeLocale}
       />
     </div>
   );

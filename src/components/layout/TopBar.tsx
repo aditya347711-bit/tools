@@ -34,8 +34,8 @@ export function TopBar({
   const isToolRoute = route.kind === 'tool' && Boolean(toolHeaderSlot);
 
   return (
-    <header className="jk-topbar">
-      <div className="flex items-center gap-2.5 min-w-0 flex-1">
+    <header className="jk-topbar flex-wrap sm:flex-nowrap">
+      <div className="flex items-center gap-2 sm:gap-2.5 min-w-0 flex-1">
         <button
           type="button"
           onClick={onOpenMobileMenu}
@@ -48,8 +48,8 @@ export function TopBar({
         {isToolRoute ? (
           <div className="min-w-0 flex-1">{toolHeaderSlot}</div>
         ) : (
-          <div className="flex items-center gap-3 min-w-0 flex-1">
-            <span className="text-xs font-semibold tracking-wide uppercase text-[var(--ink-muted)] shrink-0 hidden sm:inline">
+          <div className="flex items-center gap-2.5 sm:gap-3 min-w-0 flex-1">
+            <span className="text-xs font-semibold tracking-wide uppercase text-[var(--ink-muted)] shrink-0 hidden md:inline">
               {viewLabel}
             </span>
 
@@ -57,7 +57,7 @@ export function TopBar({
             <button
               type="button"
               onClick={onOpenCommandPalette}
-              className="flex-1 max-w-md flex items-center justify-between gap-2 px-3.5 py-2 text-xs sm:text-sm bg-[var(--surface-raised)] hover:bg-[var(--surface-hover)] text-[var(--ink-muted)] hover:text-[var(--ink)] rounded-full border border-[var(--border-color)] cursor-pointer transition-colors min-w-0"
+              className="flex-1 max-w-md flex items-center justify-between gap-2 px-3 sm:px-3.5 py-2 text-xs sm:text-sm bg-[var(--surface-raised)] hover:bg-[var(--surface-hover)] text-[var(--ink-muted)] hover:text-[var(--ink)] rounded-full border border-[var(--border-color)] cursor-pointer transition-colors min-w-0"
             >
               <span className="flex items-center gap-2 min-w-0">
                 <Search className="w-4 h-4 shrink-0 text-[var(--primary)]" aria-hidden="true" />
@@ -95,8 +95,22 @@ export function TopBar({
         )}
       </div>
 
-      <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
-        {toolActionsSlot}
+      <div className="flex items-center gap-1 sm:gap-2 shrink-0">
+        {!isToolRoute && (
+          <button
+            type="button"
+            onClick={onOpenFilePicker}
+            aria-label={t('topBar.openFileHint')}
+            title={t('topBar.openFileHint')}
+            className="sm:hidden p-2 rounded-full hover:bg-[var(--surface-hover)] text-[var(--ink-muted)] hover:text-[var(--ink)] cursor-pointer transition-colors"
+          >
+            <FileUp className="w-4 h-4" aria-hidden="true" />
+          </button>
+        )}
+
+        {toolActionsSlot && (
+          <div className="hidden sm:flex items-center gap-1.5">{toolActionsSlot}</div>
+        )}
 
         <label className="hidden sm:inline-flex items-center gap-1.5 bg-[var(--surface-raised)] hover:bg-[var(--surface-hover)] px-2.5 py-1.5 rounded-full border border-[var(--border-color)] cursor-pointer transition-colors">
           <Globe className="w-3.5 h-3.5 shrink-0 text-[var(--ink-muted)]" aria-hidden="true" />
@@ -143,11 +157,18 @@ export function TopBar({
           onClick={() => onNavigate('/settings/')}
           aria-label={t('topBar.settingsLabel')}
           title={t('topBar.settingsLabel')}
-          className="p-2 rounded-full hover:bg-[var(--surface-hover)] text-[var(--ink-muted)] hover:text-[var(--ink)] cursor-pointer transition-colors"
+          className="hidden sm:inline-flex p-2 rounded-full hover:bg-[var(--surface-hover)] text-[var(--ink-muted)] hover:text-[var(--ink)] cursor-pointer transition-colors"
         >
           <Settings className="w-4 h-4" aria-hidden="true" />
         </button>
       </div>
+
+      {/* Mobile-only wrapped row for Tool header actions so phone titles never get squished */}
+      {toolActionsSlot && (
+        <div className="sm:hidden w-full flex items-center gap-1.5 overflow-x-auto no-scrollbar pt-1 pb-0.5">
+          {toolActionsSlot}
+        </div>
+      )}
     </header>
   );
 }

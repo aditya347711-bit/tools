@@ -47,7 +47,7 @@ export function SettingsPage({
         <h2 className="text-base font-semibold tracking-tight">
           {t('pages.settings.appearanceTitle')}
         </h2>
-        <div className="grid grid-cols-3 gap-2.5 max-w-md">
+        <div className="grid grid-cols-3 gap-2 sm:gap-2.5 max-w-md">
           {themes.map(({ mode, label, icon: Icon }) => {
             const active = theme === mode;
             return (
@@ -56,15 +56,15 @@ export function SettingsPage({
                 type="button"
                 onClick={() => setTheme(mode)}
                 aria-pressed={active}
-                className="flex items-center justify-center gap-2 px-3 py-2.5 text-sm font-medium rounded-full cursor-pointer transition-all"
+                className="flex flex-col sm:flex-row items-center justify-center gap-1.5 sm:gap-2 px-2.5 sm:px-3 py-2.5 text-xs sm:text-sm font-medium rounded-2xl sm:rounded-full cursor-pointer transition-all"
                 style={{
                   backgroundColor: active ? 'var(--primary-container)' : 'var(--bg-subtle)',
                   color: active ? 'var(--primary-container-ink)' : 'var(--ink)',
                   border: active ? '1px solid var(--primary)' : '1px solid transparent'
                 }}
               >
-                <Icon className="w-4 h-4" aria-hidden="true" />
-                <span>{label}</span>
+                <Icon className="w-4 h-4 shrink-0" aria-hidden="true" />
+                <span className="truncate max-w-full">{label}</span>
               </button>
             );
           })}

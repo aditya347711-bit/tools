@@ -1,5 +1,5 @@
 import { useMemo, useState } from 'react';
-import { ArrowRight, Search, Star } from 'lucide-react';
+import { ArrowLeft, ArrowRight, Search, Star, X } from 'lucide-react';
 import type { CategoryId } from '../../types/tool';
 import { useT } from '../../i18n';
 import { toggleFavorite, useFavorites } from '../../state/favorites-recents';
@@ -33,7 +33,16 @@ export function CategoryPage({ category, onNavigate }: CategoryPageProps) {
   }, [allInCategory, filter, toolMeta]);
 
   return (
-    <div className="px-4 sm:px-8 py-6 sm:py-8 max-w-6xl mx-auto space-y-6">
+    <div className="px-4 sm:px-8 py-5 sm:py-8 max-w-6xl mx-auto space-y-5 sm:space-y-6">
+      <button
+        type="button"
+        onClick={() => onNavigate('/')}
+        className="inline-flex items-center gap-1.5 text-xs font-medium text-[var(--ink-muted)] hover:text-[var(--primary)] cursor-pointer transition-colors"
+      >
+        <ArrowLeft className="w-3.5 h-3.5" aria-hidden="true" />
+        <span>{t('nav.home')}</span>
+      </button>
+
       <header
         className="p-6 sm:p-7 rounded-3xl flex flex-col sm:flex-row sm:items-center justify-between gap-4 border border-[var(--border-color)]"
         style={{
@@ -60,7 +69,7 @@ export function CategoryPage({ category, onNavigate }: CategoryPageProps) {
         </span>
       </header>
 
-      <div className="relative max-w-md">
+      <div className="relative w-full sm:max-w-md">
         <Search
           className="w-4 h-4 absolute top-1/2 -translate-y-1/2 start-4 text-[var(--ink-muted)]"
           aria-hidden="true"
@@ -75,8 +84,18 @@ export function CategoryPage({ category, onNavigate }: CategoryPageProps) {
           aria-label={t('pages.category.filterPlaceholder', {
             category: t(`categories.${category}.name`)
           })}
-          className="jk-input ps-10 rounded-full!"
+          className="jk-input ps-10 pe-9 rounded-full!"
         />
+        {filter && (
+          <button
+            type="button"
+            onClick={() => setFilter('')}
+            aria-label="Clear filter"
+            className="absolute top-1/2 -translate-y-1/2 end-3 p-1 rounded-full hover:bg-[var(--surface-hover)] text-[var(--ink-muted)] cursor-pointer"
+          >
+            <X className="w-3.5 h-3.5" aria-hidden="true" />
+          </button>
+        )}
       </div>
 
       {filtered.length === 0 ? (
