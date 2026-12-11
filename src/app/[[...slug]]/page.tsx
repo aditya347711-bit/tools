@@ -5,7 +5,8 @@ import { notFound } from 'next/navigation';
 import App from '../../App';
 import type { LocaleDict } from '../../i18n';
 import type { LocaleCode } from '../../types/tool';
-import { ALL_LOCALE_CODES, NON_EN_LOCALES, parseRoutePath } from '../../utils/router';
+import { NON_EN_LOCALES, parseRoutePath } from '../../utils/router';
+import { buildPageJsonLd, buildPageMetadata, serializeJsonLd } from '../../utils/seo';
 import { getSiteOrigin } from '../../utils/site-url';
 
 const IS_STATIC_EXPORT = process.env.NEXT_OUTPUT_EXPORT === '1';
@@ -71,13 +72,6 @@ function getLocaleDict(locale: LocaleCode): Partial<LocaleDict> | undefined {
   return dict;
 }
 
-function titleCaseSlug(slug: string): string {
-  return slug
-    .split('-')
-    .map((w) => w.charAt(0).toUpperCase() + w.slice(1))
-    .join(' ');
-}
-
 function slugSegmentsToRawPath(segments?: string[]): string {
   if (!segments || segments.length === 0) return '/';
   return `/${segments.join('/')}/`;
@@ -115,70 +109,17 @@ export async function generateMetadata({
   const { slug } = await params;
   const rawPath = slugSegmentsToRawPath(slug);
   const parsed = parseRoutePath(rawPath, 'en');
-  const locale = parsed.locale;
   const enDict = getEnglishDict();
-  const dict = getLocaleDict(locale) ?? enDict;
+  const dict = getLocaleDict(parsed.locale) ?? enDict;
   const siteOrigin = getSiteOrigin();
 
-  const canonicalRoute =
-    locale === 'en'
-      ? rawPath
-      : rawPath === `/${locale}/`
-        ? '/'
-        : rawPath.slice(locale.length + 1) || '/';
-
-  let title = 'ToolBox — 548+ Free Offline Browser Tools';
-  let description =
-    'Images, PDFs, data, code, files, and LaTeX processed 100% locally in your browser. Zero uploads, zero tracking.';
-
-  if (parsed.kind === 'home') {
-    title = dict.meta?.homeTitle || enDict.meta.homeTitle;
-    description = dict.meta?.homeDescription || enDict.meta.homeDescription;
-  } else if (parsed.kind === 'tool') {
-    const toolEntry = dict.tools?.[parsed.slug] || enDict.tools?.[parsed.slug];
-    const name = toolEntry?.name || titleCaseSlug(parsed.slug);
-    title = `${name} — ToolBox`;
-    description =
-      toolEntry?.shortDesc ||
-      `Free offline ${name} running directly in your browser with ToolBox. Nothing leaves your device.`;
-  } else if (parsed.kind === 'category') {
-    const label =
-      dict.categories?.[parsed.category]?.name ||
-      enDict.categories?.[parsed.category]?.name ||
-      titleCaseSlug(parsed.category);
-    title = `${label} — ToolBox`;
-    description = `${label} on ToolBox — 548+ private, 100% offline browser tools.`;
-  } else if (parsed.kind !== 'not-found') {
-    const label =
-      dict.nav?.[parsed.kind] || enDict.nav?.[parsed.kind] || titleCaseSlug(parsed.kind);
-    title = `${label} — ToolBox`;
-    description = `${label} on ToolBox — 548+ private, 100% offline browser tools.`;
-  }
-
-  const canonicalUrl = `${siteOrigin}${rawPath}`;
-  const languages: Record<string, string> = {
-    'x-default': `${siteOrigin}${canonicalRoute}`
-  };
-  for (const loc of ALL_LOCALE_CODES) {
-    const locPath = loc === 'en' ? canonicalRoute : `/${loc}${canonicalRoute}`;
-    languages[loc] = `${siteOrigin}${locPath}`;
-  }
-
-  return {
-    title,
-    description,
-    alternates: {
-      canonical: canonicalUrl,
-      languages
-    },
-    openGraph: {
-      type: 'website',
-      title,
-      description,
-      url: canonicalUrl,
-      images: [`${siteOrigin}/og.png`]
-    }
-  };
+  return buildPageMetadata({
+    parsed,
+    rawPath,
+    siteOrigin,
+    dict,
+    enDict
+  });
 }
 
 export default async function CatchAllPage({
@@ -197,13 +138,31 @@ export default async function CatchAllPage({
     notFound();
   }
 
-  const initialDict = parsed.locale === 'en' ? undefined : getLocaleDict(parsed.locale);
+  const enDict = getEnglishDict();
+  const dict = getLocaleDict(parsed.locale) ?? enDict;
+  const initialDict = parsed.locale === 'en' ? undefined : dict;
+  const jsonLdScripts = buildPageJsonLd({
+    parsed,
+    rawPath,
+    siteOrigin: getSiteOrigin(),
+    dict,
+    enDict
+  });
 
   return (
-    <App
-      initialPath={rawPath}
-      initialLocale={parsed.locale}
-      initialDict={initialDict}
-    />
+    <>
+      {jsonLdScripts.map((schema, index) => (
+        <script
+          key={index}
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: serializeJsonLd(schema) }}
+        />
+      ))}
+      <App
+        initialPath={rawPath}
+        initialLocale={parsed.locale}
+        initialDict={initialDict}
+      />
+    </>
   );
 }

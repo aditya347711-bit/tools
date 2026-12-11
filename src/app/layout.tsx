@@ -7,11 +7,43 @@ import type { Metadata } from 'next';
 import type { ReactNode } from 'react';
 import { getSiteOrigin } from '../utils/site-url';
 
+const siteOrigin = getSiteOrigin();
+
 export const metadata: Metadata = {
-  metadataBase: new URL(getSiteOrigin()),
-  title: 'ToolBox — 548+ Free Offline Browser Tools',
+  metadataBase: new URL(siteOrigin),
+  applicationName: 'ToolBox',
+  title: {
+    default: 'ToolBox — 548+ Free Offline Browser Tools',
+    template: '%s'
+  },
   description:
-    'Images, PDFs, data, code, files, and LaTeX processed 100% locally in your browser. Zero uploads, zero tracking.',
+    'Images, PDFs, data, code, files, security, audio/video, and LaTeX processed 100% locally in your browser. Zero uploads, zero tracking.',
+  keywords: [
+    'free online tools',
+    'offline browser tools',
+    'pdf tools online',
+    'image converter online',
+    'json formatter',
+    'base64 encoder',
+    'qr code generator',
+    'latex editor online',
+    'privacy first web tools'
+  ],
+  authors: [{ name: 'Vishal Arora', url: 'https://x.com/arorabuilds' }],
+  creator: '@arorabuilds',
+  publisher: 'ToolBox',
+  category: 'Utilities',
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+      'max-snippet': -1,
+      'max-image-preview': 'large',
+      'max-video-preview': -1
+    }
+  },
   icons: {
     icon: [
       { url: '/favicon.ico' },
