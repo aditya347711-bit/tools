@@ -53,14 +53,13 @@ class ToolErrorBoundary extends Component<
   render() {
     if (this.state.error) {
       return (
-        <div className="p-6 jk-surface space-y-2">
-          <h2 className="text-base font-extrabold">Local execution error</h2>
+        <div className="p-6 jk-surface space-y-3">
+          <h2 className="text-base font-semibold">Local execution error</h2>
           <p className="text-sm text-[var(--ink-muted)]">{this.state.error.message}</p>
           <button
             type="button"
             onClick={() => this.setState({ error: null })}
-            className="px-3 py-1.5 text-xs font-bold bg-[var(--accent-yellow)] text-[#111111] jk-tactile-sm cursor-pointer"
-            style={{ borderRadius: 'var(--radius-sm)' }}
+            className="px-4 py-2 text-xs g-btn-primary"
           >
             Reset workspace
           </button>
@@ -84,27 +83,25 @@ export function ToolTopBarHeader({ tool, onNavigate }: ToolHeaderBarProps) {
   const meta = toolMeta(tool.slug);
 
   return (
-    <div className="flex items-center gap-2.5 min-w-0">
+    <div className="flex items-center gap-3 min-w-0">
       <button
         type="button"
         onClick={() => onNavigate(`/${tool.category}/`)}
         title={t(`categories.${tool.category}.name`)}
-        className="w-8 h-8 shrink-0 inline-flex items-center justify-center cursor-pointer"
+        className="w-9 h-9 shrink-0 inline-flex items-center justify-center rounded-xl cursor-pointer transition-transform hover:scale-105"
         style={{
           backgroundColor: catMeta.accentVar,
-          color: '#111111',
-          border: '2px solid #111111',
-          borderRadius: 'var(--radius-sm)'
+          color: '#1f1f1f'
         }}
       >
         <CategoryIcon category={tool.category} className="w-4 h-4" />
       </button>
 
       <div className="min-w-0">
-        <div className="font-mono-jk text-[10px] font-bold uppercase tracking-wider text-[var(--ink-muted)] leading-none">
+        <div className="text-[11px] font-medium text-[var(--ink-muted)] leading-none mb-0.5">
           {t(`categories.${tool.category}.name`)}
         </div>
-        <h1 className="text-sm sm:text-base font-extrabold uppercase tracking-tight truncate leading-tight">
+        <h1 className="text-sm sm:text-base font-semibold tracking-tight truncate leading-tight">
           {meta.name}
         </h1>
       </div>
@@ -115,11 +112,12 @@ export function ToolTopBarHeader({ tool, onNavigate }: ToolHeaderBarProps) {
         aria-label={starred ? t('toolShell.favoriteRemove') : t('toolShell.favoriteAdd')}
         aria-pressed={starred}
         title={starred ? t('toolShell.favoriteRemove') : t('toolShell.favoriteAdd')}
-        className="p-1.5 rounded hover:bg-[var(--bg-subtle)] cursor-pointer shrink-0"
+        className="p-2 rounded-full hover:bg-[var(--surface-hover)] cursor-pointer shrink-0 transition-colors"
       >
         <Star
           className="w-4 h-4"
-          fill={starred ? 'var(--accent-yellow)' : 'none'}
+          fill={starred ? '#fbbc04' : 'none'}
+          stroke={starred ? '#fbbc04' : 'currentColor'}
           aria-hidden="true"
         />
       </button>
@@ -129,7 +127,7 @@ export function ToolTopBarHeader({ tool, onNavigate }: ToolHeaderBarProps) {
         onClick={() => {
           document.getElementById('related-tools')?.scrollIntoView({ behavior: 'smooth' });
         }}
-        className="hidden sm:inline-flex items-center gap-1 px-2 py-1 font-mono-jk text-[11px] font-bold uppercase hover:bg-[var(--bg-subtle)] rounded cursor-pointer shrink-0"
+        className="hidden sm:inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium text-[var(--ink-muted)] hover:text-[var(--ink)] hover:bg-[var(--surface-hover)] rounded-full cursor-pointer shrink-0 transition-colors"
       >
         <GitFork className="w-3.5 h-3.5" aria-hidden="true" />
         <span>{t('toolShell.relatedBtn')}</span>
@@ -202,19 +200,19 @@ export function ToolShell({
 
   return (
     <ToolShellContext.Provider value={contextValue}>
-      <div className="flex flex-col min-h-[calc(100vh-56px)]">
+      <div className="flex flex-col min-h-[calc(100vh-64px)] pb-16 lg:pb-0">
         {/* Interactive Workspace */}
-        <section aria-label={meta.name} className="flex-1 p-3 sm:p-5">
+        <section aria-label={meta.name} className="flex-1 p-3 sm:p-6 max-w-7xl w-full mx-auto">
           <ToolErrorBoundary slug={tool.slug}>
             {loadError ? (
               <div className="p-6 jk-surface space-y-2">
-                <h2 className="text-base font-extrabold">{t('toolShell.toolUnavailableTitle')}</h2>
+                <h2 className="text-base font-semibold">{t('toolShell.toolUnavailableTitle')}</h2>
                 <p className="text-sm text-[var(--ink-muted)]">{loadError}</p>
               </div>
             ) : ToolComponent ? (
               <Suspense
                 fallback={
-                  <div className="p-8 jk-surface font-mono-jk text-xs">
+                  <div className="p-8 jk-surface text-sm text-[var(--ink-muted)]">
                     {t('toolShell.loadingTool')}
                   </div>
                 }
@@ -226,7 +224,7 @@ export function ToolShell({
                 />
               </Suspense>
             ) : (
-              <div className="p-8 jk-surface font-mono-jk text-xs">
+              <div className="p-8 jk-surface text-sm text-[var(--ink-muted)]">
                 {t('toolShell.loadingTool')}
               </div>
             )}
@@ -235,12 +233,12 @@ export function ToolShell({
 
         {/* Bottom Status Bar */}
         <div
-          className="px-4 py-2 bg-[var(--surface)] font-mono-jk text-xs flex flex-wrap items-center justify-between gap-2"
+          className="px-4 sm:px-6 py-2.5 bg-[var(--surface)] text-xs flex flex-wrap items-center justify-between gap-2"
           style={{ borderBlockStart: 'var(--border)', borderBlockEnd: 'var(--border)' }}
         >
-          <span className="flex items-center gap-2 font-semibold">
+          <span className="flex items-center gap-2 font-medium text-[var(--ink)]">
             <span
-              className="w-2 h-2 rounded-full bg-[var(--accent-mint)] border border-[#111111] inline-block"
+              className="w-2 h-2 rounded-full bg-[#1e8e3e] inline-block"
               aria-hidden="true"
             />
             <span>{statusText || t('toolShell.statusReady')}</span>
@@ -252,24 +250,25 @@ export function ToolShell({
         <div className="px-4 sm:px-6 py-8 max-w-6xl w-full mx-auto space-y-8">
           <section
             aria-labelledby="how-to-use-heading"
-            className="p-5 sm:p-6 bg-[var(--surface)] jk-surface"
+            className="p-6 sm:p-7 jk-surface space-y-5"
           >
-            <h2 id="how-to-use-heading" className="text-lg font-extrabold uppercase tracking-tight mb-4">
-              {t('toolShell.howToUseHeading')} · {meta.name}
-            </h2>
-            <p className="text-sm text-[var(--ink-muted)] mb-5">{meta.shortDesc}</p>
+            <div>
+              <h2 id="how-to-use-heading" className="text-lg font-semibold tracking-tight">
+                {t('toolShell.howToUseHeading')} · {meta.name}
+              </h2>
+              <p className="text-sm text-[var(--ink-muted)] mt-1">{meta.shortDesc}</p>
+            </div>
             <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
               {[
-                { title: t('toolShell.step1Title'), desc: t('toolShell.step1Desc') },
-                { title: t('toolShell.step2Title'), desc: t('toolShell.step2Desc') },
-                { title: t('toolShell.step3Title'), desc: t('toolShell.step3Desc') }
+                { num: 1, title: t('toolShell.step1Title'), desc: t('toolShell.step1Desc') },
+                { num: 2, title: t('toolShell.step2Title'), desc: t('toolShell.step2Desc') },
+                { num: 3, title: t('toolShell.step3Title'), desc: t('toolShell.step3Desc') }
               ].map((step) => (
                 <div
                   key={step.title}
-                  className="p-4 bg-[var(--bg-subtle)]"
-                  style={{ border: 'var(--border)', borderRadius: 'var(--radius-sm)' }}
+                  className="p-4 bg-[var(--bg-subtle)] rounded-2xl space-y-1.5"
                 >
-                  <h3 className="text-sm font-extrabold mb-1">{step.title}</h3>
+                  <h3 className="text-sm font-semibold text-[var(--ink)]">{step.title}</h3>
                   <p className="text-xs text-[var(--ink-muted)] leading-relaxed">{step.desc}</p>
                 </div>
               ))}
@@ -278,10 +277,10 @@ export function ToolShell({
 
           {related.length > 0 && (
             <section id="related-tools" aria-labelledby="related-tools-heading" className="space-y-4">
-              <h2 id="related-tools-heading" className="text-lg font-extrabold uppercase tracking-tight">
+              <h2 id="related-tools-heading" className="text-lg font-semibold tracking-tight">
                 {t('toolShell.relatedHeading')}
               </h2>
-              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
+              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5">
                 {related.map((rel) => {
                   const relCat = getCategoryMeta(rel.category);
                   const relMeta = toolMeta(rel.slug);
@@ -290,24 +289,21 @@ export function ToolShell({
                       key={rel.slug}
                       type="button"
                       onClick={() => onNavigate(`/tools/${rel.slug}/`)}
-                      className="p-4 text-start bg-[var(--surface)] jk-tactile cursor-pointer space-y-1.5"
-                      style={{ borderRadius: 'var(--radius-md)' }}
+                      className="p-4 text-start bg-[var(--surface)] jk-tactile rounded-2xl cursor-pointer space-y-2"
                     >
-                      <div className="flex items-center gap-2">
+                      <div className="flex items-center gap-2.5">
                         <span
-                          className="w-6 h-6 shrink-0 inline-flex items-center justify-center"
+                          className="w-8 h-8 shrink-0 inline-flex items-center justify-center rounded-xl"
                           style={{
                             backgroundColor: relCat.accentVar,
-                            color: '#111111',
-                            border: '1.5px solid #111111',
-                            borderRadius: '5px'
+                            color: '#1f1f1f'
                           }}
                         >
-                          <CategoryIcon category={rel.category} className="w-3.5 h-3.5" />
+                          <CategoryIcon category={rel.category} className="w-4 h-4" />
                         </span>
-                        <span className="font-extrabold text-sm truncate">{relMeta.name}</span>
+                        <span className="font-semibold text-sm truncate">{relMeta.name}</span>
                       </div>
-                      <p className="text-xs text-[var(--ink-muted)] line-clamp-2">
+                      <p className="text-xs text-[var(--ink-muted)] line-clamp-2 leading-relaxed">
                         {relMeta.shortDesc}
                       </p>
                     </button>

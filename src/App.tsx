@@ -381,6 +381,7 @@ function AppInner({
             onNavigate={navigate}
             onFilePicked={openFileInRouter}
             onTriggerPaste={() => void triggerClipboardPaste()}
+            onOpenSearch={() => setCommandOpen(true)}
           />
         );
       case 'category':
@@ -485,9 +486,9 @@ function AppInner({
 
       {globalDragOver && (
         <div className="jk-global-drop-overlay">
-          <div className="text-center space-y-2 p-6 bg-white border-2 border-[#111111] rounded-xl shadow-[6px_6px_0_#111111]">
-            <div className="text-2xl font-black uppercase">{t('home.dropTitle')}</div>
-            <div className="text-sm font-bold">{t('home.dropSubtitle')}</div>
+          <div className="text-center space-y-2 p-8 jk-surface-lg">
+            <div className="text-2xl font-semibold tracking-tight">{t('home.dropTitle')}</div>
+            <div className="text-sm text-[var(--ink-muted)]">{t('home.dropSubtitle')}</div>
           </div>
         </div>
       )}

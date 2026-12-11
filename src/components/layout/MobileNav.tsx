@@ -30,25 +30,32 @@ export function MobileNav({
     return () => window.removeEventListener('keydown', onKey);
   }, [open, onClose]);
 
+  const navItems = [
+    { kind: 'home', path: '/', label: t('nav.home'), icon: Home },
+    { kind: 'search', path: '', label: t('topBar.searchHint'), icon: Search },
+    { kind: 'recent', path: '/recent/', label: t('nav.recent'), icon: Clock },
+    { kind: 'favorites', path: '/favorites/', label: t('nav.favorites'), icon: Star },
+    { kind: 'settings', path: '/settings/', label: t('nav.settings'), icon: Settings }
+  ] as const;
+
   return (
     <>
       {open && (
         <div className="fixed inset-0 z-50 lg:hidden flex">
           <div
-            className="fixed inset-0 bg-black/50"
+            className="fixed inset-0 bg-black/40 backdrop-blur-xs"
             onClick={onClose}
             aria-hidden="true"
           />
           <div
-            className="relative z-10 w-[280px] max-w-[85vw] h-full bg-[var(--bg-subtle)] flex flex-col"
-            style={{ borderInlineEnd: 'var(--border)', boxShadow: 'var(--shadow-lg)' }}
+            className="relative z-10 w-[296px] max-w-[85vw] h-full bg-[var(--bg-subtle)] flex flex-col rounded-e-3xl overflow-hidden"
+            style={{ boxShadow: 'var(--shadow-lg)' }}
           >
             <button
               type="button"
               onClick={onClose}
               aria-label="Close navigation menu"
-              className="absolute top-2.5 end-2.5 z-20 p-1.5 bg-[var(--surface)] jk-tactile-sm cursor-pointer"
-              style={{ borderRadius: 'var(--radius-sm)' }}
+              className="absolute top-3.5 end-3 z-20 p-2 rounded-full bg-[var(--surface)] hover:bg-[var(--surface-hover)] text-[var(--ink-muted)] cursor-pointer transition-colors"
             >
               <X className="w-4 h-4" aria-hidden="true" />
             </button>
@@ -63,52 +70,38 @@ export function MobileNav({
         </div>
       )}
 
-      {/* Mobile Bottom Quick Bar */}
+      {/* Material 3 Bottom Navigation Bar */}
       <nav
         aria-label="Mobile quick navigation"
-        className="lg:hidden fixed bottom-0 inset-x-0 z-30 bg-[var(--surface)] flex items-center justify-around py-1.5 px-2"
+        className="lg:hidden fixed bottom-0 inset-x-0 z-30 bg-[var(--surface)]/95 backdrop-blur-md flex items-center justify-around py-1.5 px-2"
         style={{ borderBlockStart: 'var(--border)' }}
       >
-        <button
-          type="button"
-          onClick={() => onNavigate('/')}
-          className="flex flex-col items-center gap-0.5 px-2 py-1 text-[11px] font-bold cursor-pointer"
-        >
-          <Home className="w-4 h-4" aria-hidden="true" />
-          <span>{t('nav.home')}</span>
-        </button>
-        <button
-          type="button"
-          onClick={onOpenSearch}
-          className="flex flex-col items-center gap-0.5 px-2 py-1 text-[11px] font-bold cursor-pointer"
-        >
-          <Search className="w-4 h-4" aria-hidden="true" />
-          <span>{t('topBar.searchHint')}</span>
-        </button>
-        <button
-          type="button"
-          onClick={() => onNavigate('/recent/')}
-          className="flex flex-col items-center gap-0.5 px-2 py-1 text-[11px] font-bold cursor-pointer"
-        >
-          <Clock className="w-4 h-4" aria-hidden="true" />
-          <span>{t('nav.recent')}</span>
-        </button>
-        <button
-          type="button"
-          onClick={() => onNavigate('/favorites/')}
-          className="flex flex-col items-center gap-0.5 px-2 py-1 text-[11px] font-bold cursor-pointer"
-        >
-          <Star className="w-4 h-4" aria-hidden="true" />
-          <span>{t('nav.favorites')}</span>
-        </button>
-        <button
-          type="button"
-          onClick={() => onNavigate('/settings/')}
-          className="flex flex-col items-center gap-0.5 px-2 py-1 text-[11px] font-bold cursor-pointer"
-        >
-          <Settings className="w-4 h-4" aria-hidden="true" />
-          <span>{t('nav.settings')}</span>
-        </button>
+        {navItems.map((item) => {
+          const Icon = item.icon;
+          const active = item.kind !== 'search' && route.kind === item.kind;
+          return (
+            <button
+              key={item.kind}
+              type="button"
+              onClick={() => (item.kind === 'search' ? onOpenSearch() : onNavigate(item.path))}
+              className="flex flex-col items-center gap-0.5 px-2 py-1 text-[11px] font-medium cursor-pointer min-w-[56px]"
+              style={{
+                color: active ? 'var(--primary)' : 'var(--ink-muted)'
+              }}
+            >
+              <span
+                className="px-3.5 py-1 rounded-full transition-colors"
+                style={{
+                  backgroundColor: active ? 'var(--primary-container)' : 'transparent',
+                  color: active ? 'var(--primary-container-ink)' : 'inherit'
+                }}
+              >
+                <Icon className="w-4 h-4" aria-hidden="true" />
+              </span>
+              <span className={active ? 'font-semibold' : ''}>{item.label}</span>
+            </button>
+          );
+        })}
       </nav>
     </>
   );

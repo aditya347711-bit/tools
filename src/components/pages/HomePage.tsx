@@ -1,5 +1,15 @@
 import { useRef, useState } from 'react';
-import { ArrowRight, ClipboardPaste, Mail, Plus, Star, Users } from 'lucide-react';
+import {
+  ArrowRight,
+  ClipboardPaste,
+  FileUp,
+  Mail,
+  Search,
+  ShieldCheck,
+  Sparkles,
+  Star,
+  Users
+} from 'lucide-react';
 import { useT } from '../../i18n';
 import { toggleFavorite, useFavorites } from '../../state/favorites-recents';
 import {
@@ -14,12 +24,14 @@ export interface HomePageProps {
   onNavigate: (canonicalPath: string) => void;
   onFilePicked: (file: File, source: 'drop' | 'pick' | 'paste') => void;
   onTriggerPaste: () => void;
+  onOpenSearch?: () => void;
 }
 
 export function HomePage({
   onNavigate,
   onFilePicked,
-  onTriggerPaste
+  onTriggerPaste,
+  onOpenSearch
 }: HomePageProps) {
   const { t, toolMeta } = useT();
   const favorites = useFavorites();
@@ -29,81 +41,85 @@ export function HomePage({
   const featuredTools = getFeaturedTools(8);
 
   return (
-    <div className="px-4 sm:px-8 py-6 sm:py-8 max-w-6xl mx-auto space-y-10">
-      {/* 2-Column Hero Grid matching screenshot-1-dashboard.png */}
-      <section className="grid grid-cols-1 lg:grid-cols-[1.35fr_0.9fr] gap-6 lg:gap-8 items-start">
-        {/* Left Hero Column */}
-        <div className="space-y-5">
-          {/* Eyebrow + 3.0000000+ USERS badge */}
-          <div className="flex flex-wrap items-center gap-2.5">
-            <span className="inline-flex items-center gap-2 font-mono-jk text-xs font-bold tracking-wider uppercase">
-              <span
-                className="w-2.5 h-2.5 rounded-full bg-[var(--accent-mint)] border border-[#111111] inline-block"
-                aria-hidden="true"
-              />
+    <div className="px-4 sm:px-8 py-6 sm:py-10 max-w-6xl mx-auto space-y-12">
+      {/* Google-Inspired Hero + Quick Workspace Dropzone */}
+      <section className="space-y-8">
+        <div className="max-w-3xl mx-auto text-center space-y-5">
+          {/* Clean Status & Reach Badges */}
+          <div className="flex flex-wrap items-center justify-center gap-2">
+            <span className="jk-pill jk-pill-mint">
+              <span className="w-2 h-2 rounded-full bg-current inline-block" aria-hidden="true" />
               <span>{t('home.eyebrow')}</span>
             </span>
-
             <span className="jk-pill jk-pill-yellow">
               <Users className="w-3.5 h-3.5" aria-hidden="true" />
               <span>{t('home.usersBadge')}</span>
             </span>
           </div>
 
-          {/* Display Headline */}
-          <h1 className="text-4xl sm:text-5xl font-black uppercase tracking-tight leading-[0.98]">
-            <span className="block">{t('home.headlinePart1')}</span>
-            <span className="inline-flex flex-wrap items-center gap-x-3 gap-y-1 mt-1">
+          {/* Crisp Display Headline */}
+          <h1 className="text-3xl sm:text-5xl font-semibold tracking-tight leading-[1.12] text-[var(--ink)]">
+            <span>{t('home.headlinePart1')} </span>
+            <span className="inline-flex flex-wrap items-center justify-center gap-x-2">
               <span>{t('home.headlinePart2')}</span>
               <span className="jk-browser-highlight">{t('home.headlineHighlight')}</span>
             </span>
           </h1>
 
           {/* Subcopy */}
-          <p className="text-base sm:text-lg leading-relaxed max-w-xl text-[var(--ink-muted)]">
+          <p className="text-base sm:text-lg leading-relaxed max-w-2xl mx-auto text-[var(--ink-muted)]">
             {t('home.subcopyPrefix')}{' '}
-            <strong className="text-[var(--ink)] font-bold">{t('home.subcopyBold')}</strong>{' '}
+            <strong className="text-[var(--ink)] font-semibold">{t('home.subcopyBold')}</strong>{' '}
             {t('home.subcopySuffix')}
           </p>
 
-          <p className="max-w-xl text-sm text-[var(--ink-muted)]">
-            An independent browser toolbox inspired by{' '}
-            <a href="https://jellykit.site/" className="underline underline-offset-2">
-              Abhinav Jha’s Jellykit
-            </a>
-            . ToolBox is unaffiliated with jellykit.site.
-          </p>
+          {/* Google-Style Central Pill Search Bar */}
+          {onOpenSearch && (
+            <div className="max-w-xl mx-auto pt-1">
+              <button
+                type="button"
+                onClick={onOpenSearch}
+                className="w-full flex items-center justify-between gap-3 px-5 py-3.5 bg-[var(--surface)] rounded-full border border-[var(--border-color)] hover:border-[var(--border-strong)] cursor-pointer transition-all text-start"
+                style={{ boxShadow: 'var(--shadow-md)' }}
+              >
+                <span className="flex items-center gap-3 min-w-0">
+                  <Search className="w-5 h-5 text-[var(--primary)] shrink-0" aria-hidden="true" />
+                  <span className="text-sm sm:text-base text-[var(--ink-muted)] truncate">
+                    {t('nav.searchPlaceholder')}
+                  </span>
+                </span>
+                <span className="hidden sm:inline-flex items-center gap-1 shrink-0">
+                  <kbd className="jk-keycap">⌘</kbd>
+                  <kbd className="jk-keycap">K</kbd>
+                </span>
+              </button>
+            </div>
+          )}
 
-          {/* Primary CTAs */}
-          <div className="flex flex-wrap items-center gap-3">
-            <a
-              href="https://x.com/arorabuilds"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 px-4 py-2.5 text-sm font-extrabold jk-tactile-sm"
-              style={{
-                backgroundColor: 'var(--accent-yellow)',
-                color: '#111111',
-                border: '2px solid #111111',
-                borderRadius: 'var(--radius-sm)'
-              }}
-            >
-              <XLogoIcon className="w-4 h-4" />
-              <span>{t('home.ctaFollowX')}</span>
-            </a>
-
-            <button
-              type="button"
-              onClick={() => onNavigate('/contact/')}
-              className="inline-flex items-center gap-2 px-4 py-2.5 text-sm font-extrabold bg-[var(--surface)] jk-tactile-sm cursor-pointer"
-              style={{ borderRadius: 'var(--radius-sm)' }}
-            >
-              <Mail className="w-4 h-4" aria-hidden="true" />
-              <span>{t('home.ctaContact')}</span>
-            </button>
+          {/* Quick Category Pills */}
+          <div className="flex flex-wrap items-center justify-center gap-2 pt-1">
+            {CATEGORY_METAS.slice(0, 6).map((cat) => (
+              <button
+                key={cat.id}
+                type="button"
+                onClick={() => onNavigate(`/${cat.id}/`)}
+                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-medium bg-[var(--surface)] border border-[var(--border-color)] hover:bg-[var(--surface-hover)] hover:border-[var(--border-strong)] cursor-pointer transition-colors"
+              >
+                <span
+                  className="w-4 h-4 rounded-full inline-flex items-center justify-center"
+                  style={{ backgroundColor: cat.accentVar, color: '#1f1f1f' }}
+                >
+                  <CategoryIcon category={cat.id} className="w-2.5 h-2.5" />
+                </span>
+                <span>{t(`categories.${cat.id}.name`)}</span>
+              </button>
+            ))}
           </div>
+        </div>
 
-          {/* Striped Yellow Universal Dropzone Card */}
+        {/* 2-Column Workspace Dropzone + Quick Links */}
+        <div className="grid grid-cols-1 lg:grid-cols-[1.45fr_0.85fr] gap-6 items-stretch">
+          {/* Google Drive-style Universal Dropzone Card */}
           <div
             data-drag-over={dragOver ? 'true' : 'false'}
             onDragOver={(e) => {
@@ -117,7 +133,7 @@ export function HomePage({
               const dropped = e.dataTransfer.files?.[0];
               if (dropped) onFilePicked(dropped, 'drop');
             }}
-            className="jk-dropzone-striped p-5 sm:p-6 space-y-4"
+            className="jk-dropzone-striped p-6 sm:p-8 flex flex-col justify-between gap-6"
           >
             <input
               ref={fileInputRef}
@@ -131,35 +147,28 @@ export function HomePage({
               }}
             />
 
-            <div className="flex items-start justify-between gap-3">
+            <div className="flex items-start justify-between gap-4">
               <div
-                className="w-14 h-14 bg-white text-[#111111] flex items-center justify-center"
+                className="w-12 h-12 rounded-2xl flex items-center justify-center shrink-0"
                 style={{
-                  border: '2px solid #111111',
-                  borderRadius: 'var(--radius-md)',
-                  boxShadow: '3px 3px 0 #111111',
-                  transform: 'rotate(-3deg)'
+                  backgroundColor: 'var(--primary-container)',
+                  color: 'var(--primary)'
                 }}
               >
-                <Plus className="w-7 h-7 stroke-[2.5]" aria-hidden="true" />
+                <FileUp className="w-6 h-6" aria-hidden="true" />
               </div>
 
-              <span
-                className="px-2.5 py-1 bg-white text-[#111111] font-mono-jk text-[11px] font-extrabold uppercase tracking-wider"
-                style={{
-                  border: '2px solid #111111',
-                  borderRadius: 'var(--radius-sm)'
-                }}
-              >
-                {t('home.dropBadge')}
+              <span className="jk-pill jk-pill-yellow">
+                <Sparkles className="w-3.5 h-3.5" aria-hidden="true" />
+                <span>{t('home.dropBadge')}</span>
               </span>
             </div>
 
-            <div>
-              <h2 className="text-2xl sm:text-3xl font-black uppercase tracking-tight leading-none">
+            <div className="space-y-1.5">
+              <h2 className="text-xl sm:text-2xl font-semibold tracking-tight text-[var(--ink)]">
                 {t('home.dropTitle')}
               </h2>
-              <p className="text-sm sm:text-base font-bold mt-1">{t('home.dropSubtitle')}</p>
+              <p className="text-sm text-[var(--ink-muted)]">{t('home.dropSubtitle')}</p>
             </div>
 
             <div className="flex flex-wrap items-center justify-between gap-3 pt-1">
@@ -167,11 +176,7 @@ export function HomePage({
                 <button
                   type="button"
                   onClick={() => fileInputRef.current?.click()}
-                  className="px-4 py-2 text-sm font-extrabold bg-[#111111] text-white jk-tactile-sm cursor-pointer"
-                  style={{
-                    border: '2px solid #111111',
-                    borderRadius: 'var(--radius-sm)'
-                  }}
+                  className="px-5 py-2.5 text-sm g-btn-primary"
                 >
                   {t('home.chooseFile')}
                 </button>
@@ -179,157 +184,115 @@ export function HomePage({
                 <button
                   type="button"
                   onClick={onTriggerPaste}
-                  className="inline-flex items-center gap-1.5 px-3.5 py-2 text-sm font-extrabold bg-white text-[#111111] jk-tactile-sm cursor-pointer"
-                  style={{
-                    border: '2px solid #111111',
-                    borderRadius: 'var(--radius-sm)'
-                  }}
+                  className="px-4 py-2.5 text-sm g-btn-outlined"
                 >
-                  <ClipboardPaste className="w-4 h-4" aria-hidden="true" />
+                  <ClipboardPaste className="w-4 h-4 text-[var(--ink-muted)]" aria-hidden="true" />
                   <span>{t('home.pasteBtn')}</span>
-                  <kbd className="jk-keycap">⌘</kbd>
-                  <kbd className="jk-keycap">V</kbd>
+                  <kbd className="jk-keycap hidden sm:inline-flex">⌘V</kbd>
                 </button>
               </div>
 
-              <span className="inline-flex items-center gap-1.5 font-mono-jk text-[11px] font-extrabold tracking-wider uppercase">
-                <span
-                  className="w-2 h-2 rounded-full bg-[var(--accent-mint)] border border-[#111111] inline-block"
-                  aria-hidden="true"
-                />
+              <span className="inline-flex items-center gap-1.5 text-xs font-medium text-[var(--pill-mint-ink)]">
+                <ShieldCheck className="w-4 h-4" aria-hidden="true" />
                 <span>{t('home.nothingLeaves')}</span>
               </span>
             </div>
           </div>
 
-          {/* Stats Strip */}
-          <div
-            className="grid grid-cols-3 pt-3"
-            style={{ borderBlockStart: 'var(--border)' }}
-          >
-            <div className="pe-4">
-              <div className="font-mono-jk text-[11px] font-bold uppercase text-[var(--ink-muted)]">
-                {t('home.statToolsLabel')}
-              </div>
-              <div className="text-2xl sm:text-3xl font-black tracking-tight">
-                {t('home.statToolsValue')}
-              </div>
-            </div>
-            <div
-              className="px-4"
-              style={{ borderInlineStart: 'var(--border)' }}
-            >
-              <div className="font-mono-jk text-[11px] font-bold uppercase text-[var(--ink-muted)]">
-                {t('home.statCategoriesLabel')}
-              </div>
-              <div className="text-2xl sm:text-3xl font-black tracking-tight">
-                {t('home.statCategoriesValue')}
-              </div>
-            </div>
-            <div
-              className="ps-4"
-              style={{ borderInlineStart: 'var(--border)' }}
-            >
-              <div className="font-mono-jk text-[11px] font-bold uppercase text-[var(--ink-muted)]">
-                {t('home.statUploadsLabel')}
-              </div>
-              <div className="text-2xl sm:text-3xl font-black tracking-tight">
-                {t('home.statUploadsValue')}
-              </div>
-            </div>
-          </div>
-        </div>
-
-        {/* Right Sponsor Column */}
-        <aside className="space-y-5" aria-label="Sponsors">
-          <div className="space-y-2">
-            <div className="font-mono-jk text-[11px] font-bold uppercase tracking-wider text-[var(--ink-muted)]">
-              {t('home.sponsoredBy')}
-            </div>
-            <a
-              href="mailto:wickedcroc@gmail.com?subject=Sponsoring%20Jellykit%20Site"
-              className="flex items-center justify-between gap-3 p-3.5 bg-[var(--surface)] jk-tactile-sm"
-              style={{
-                border: '2px dashed var(--ink)',
-                borderRadius: 'var(--radius-md)'
-              }}
-            >
-              <div className="flex items-center gap-3 min-w-0">
-                <span
-                  className="w-10 h-10 shrink-0 inline-flex items-center justify-center bg-[var(--bg-subtle)]"
-                  style={{
-                    border: '2px dashed var(--ink)',
-                    borderRadius: 'var(--radius-sm)'
-                  }}
-                >
-                  <Plus className="w-4 h-4" aria-hidden="true" />
-                </span>
-                <div className="min-w-0">
-                  <div className="text-sm font-extrabold truncate">{t('home.sponsorTitle')}</div>
-                  <div className="text-xs text-[var(--ink-muted)] truncate">
-                    {t('home.sponsorSub')}
-                  </div>
+          {/* Right Info & Stats Card */}
+          <aside className="flex flex-col justify-between gap-4" aria-label="Highlights">
+            {/* Clean 3-Stat Card */}
+            <div className="jk-surface p-5 grid grid-cols-3 divide-x divide-[var(--border-color)] rtl:divide-x-reverse">
+              <div className="pe-3 text-center">
+                <div className="text-2xl sm:text-3xl font-semibold tracking-tight text-[var(--primary)]">
+                  {t('home.statToolsValue')}
+                </div>
+                <div className="text-xs font-medium text-[var(--ink-muted)] mt-0.5">
+                  {t('home.statToolsLabel')}
                 </div>
               </div>
-              <ArrowRight className="w-4 h-4 shrink-0" aria-hidden="true" />
-            </a>
-          </div>
-
-          <div className="space-y-2">
-            <div className="font-mono-jk text-[11px] font-bold uppercase tracking-wider text-[var(--ink-muted)]">
-              {t('home.sponsorSlots')}
+              <div className="px-3 text-center">
+                <div className="text-2xl sm:text-3xl font-semibold tracking-tight text-[var(--ink)]">
+                  {t('home.statCategoriesValue')}
+                </div>
+                <div className="text-xs font-medium text-[var(--ink-muted)] mt-0.5">
+                  {t('home.statCategoriesLabel')}
+                </div>
+              </div>
+              <div className="ps-3 text-center">
+                <div className="text-2xl sm:text-3xl font-semibold tracking-tight text-[var(--pill-mint-ink)]">
+                  {t('home.statUploadsValue')}
+                </div>
+                <div className="text-xs font-medium text-[var(--ink-muted)] mt-0.5">
+                  {t('home.statUploadsLabel')}
+                </div>
+              </div>
             </div>
-            <a
-              href="mailto:wickedcroc@gmail.com?subject=Sponsoring%20Jellykit%20Site"
-              className="block p-5 jk-tactile"
-              style={{
-                backgroundColor: 'var(--accent-yellow)',
-                color: '#111111',
-                border: '2px solid #111111',
-                borderRadius: 'var(--radius-lg)',
-                boxShadow: '6px 6px 0 #111111'
-              }}
-            >
-              <div className="flex items-start gap-4">
+
+            {/* Clean Sponsor / Community Card */}
+            <div className="jk-surface p-5 flex-1 flex flex-col justify-between gap-4 bg-[var(--surface-raised)]">
+              <div className="flex items-start gap-3.5">
                 <img
                   src={resolveAssetUrl('icon.svg')}
                   alt="ToolBox"
-                  width={56}
-                  height={56}
-                  className="w-14 h-14 shrink-0"
-                  style={{
-                    backgroundColor: '#111111',
-                    border: '2px solid #111111',
-                    borderRadius: 'var(--radius-md)'
-                  }}
+                  width={44}
+                  height={44}
+                  className="w-11 h-11 shrink-0 rounded-xl"
                 />
                 <div className="min-w-0 space-y-1">
-                  <div className="font-mono-jk text-[11px] font-bold uppercase tracking-wider opacity-80">
+                  <div className="text-[11px] font-semibold uppercase tracking-wider text-[var(--primary)]">
                     {t('home.sponsorAvailable')}
                   </div>
-                  <div className="text-xl font-black uppercase leading-tight">
-                    {t('home.sponsorTitleUpper')}
+                  <div className="text-base font-semibold leading-snug text-[var(--ink)]">
+                    {t('home.sponsorTitle')}
                   </div>
-                  <div className="font-mono-jk text-xs font-extrabold">
-                    {t('home.sponsorEmailArrow')}
-                  </div>
-                  <div className="text-xs font-medium opacity-90 pt-0.5">
+                  <div className="text-xs text-[var(--ink-muted)]">
                     {t('home.sponsorReach')}
                   </div>
                 </div>
               </div>
-            </a>
-          </div>
-        </aside>
+
+              <div className="flex flex-wrap items-center gap-2">
+                <a
+                  href="mailto:wickedcroc@gmail.com?subject=Sponsoring%20Jellykit%20Site"
+                  className="px-4 py-2 text-xs g-btn-tonal"
+                >
+                  <Mail className="w-3.5 h-3.5" aria-hidden="true" />
+                  <span>{t('home.ctaContact')}</span>
+                </a>
+                <a
+                  href="https://x.com/arorabuilds"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="px-4 py-2 text-xs g-btn-outlined"
+                >
+                  <XLogoIcon className="w-3.5 h-3.5" />
+                  <span>@arorabuilds</span>
+                </a>
+              </div>
+            </div>
+          </aside>
+        </div>
+
+        <p className="text-center text-xs text-[var(--ink-subtle)]">
+          An independent browser toolbox inspired by{' '}
+          <a href="https://jellykit.site/" className="underline underline-offset-2 hover:text-[var(--ink)]">
+            Abhinav Jha’s Jellykit
+          </a>
+          . ToolBox is unaffiliated with jellykit.site.
+        </p>
       </section>
 
-      {/* Featured Tools (shown as category batches register) */}
+      {/* Featured Tools */}
       {featuredTools.length > 0 && (
         <section aria-labelledby="featured-tools-heading" className="space-y-4">
-          <h2 id="featured-tools-heading" className="text-xl font-black uppercase tracking-tight">
-            {t('home.popularHeading')}
-          </h2>
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+          <div className="flex items-center justify-between gap-4">
+            <h2 id="featured-tools-heading" className="text-xl font-semibold tracking-tight">
+              {t('home.popularHeading')}
+            </h2>
+          </div>
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
             {featuredTools.map((tool) => {
               const cat = CATEGORY_METAS.find((c) => c.id === tool.category) ?? CATEGORY_METAS[0];
               const meta = toolMeta(tool.slug);
@@ -337,18 +300,15 @@ export function HomePage({
               return (
                 <div
                   key={tool.slug}
-                  className="p-4 bg-[var(--surface)] jk-tactile flex flex-col justify-between gap-3"
-                  style={{ borderRadius: 'var(--radius-md)' }}
+                  className="p-4 bg-[var(--surface)] jk-tactile rounded-2xl flex flex-col justify-between gap-3"
                 >
-                  <div className="space-y-2">
+                  <div className="space-y-2.5">
                     <div className="flex items-center justify-between gap-2">
                       <span
-                        className="w-7 h-7 inline-flex items-center justify-center"
+                        className="w-9 h-9 inline-flex items-center justify-center rounded-xl"
                         style={{
                           backgroundColor: cat.accentVar,
-                          color: '#111111',
-                          border: '1.5px solid #111111',
-                          borderRadius: '6px'
+                          color: '#1f1f1f'
                         }}
                       >
                         <CategoryIcon category={tool.category} className="w-4 h-4" />
@@ -357,11 +317,12 @@ export function HomePage({
                         type="button"
                         onClick={() => toggleFavorite(tool.slug)}
                         aria-label={starred ? t('toolShell.favoriteRemove') : t('toolShell.favoriteAdd')}
-                        className="p-1 cursor-pointer"
+                        className="p-1.5 rounded-full hover:bg-[var(--surface-hover)] cursor-pointer transition-colors"
                       >
                         <Star
                           className="w-4 h-4"
-                          fill={starred ? 'var(--accent-yellow)' : 'none'}
+                          fill={starred ? '#fbbc04' : 'none'}
+                          stroke={starred ? '#fbbc04' : 'currentColor'}
                           aria-hidden="true"
                         />
                       </button>
@@ -369,11 +330,11 @@ export function HomePage({
                     <button
                       type="button"
                       onClick={() => onNavigate(`/tools/${tool.slug}/`)}
-                      className="block text-start font-extrabold text-sm hover:underline cursor-pointer"
+                      className="block text-start font-semibold text-sm hover:text-[var(--primary)] cursor-pointer transition-colors"
                     >
                       {meta.name}
                     </button>
-                    <p className="text-xs text-[var(--ink-muted)] line-clamp-2">
+                    <p className="text-xs text-[var(--ink-muted)] line-clamp-2 leading-relaxed">
                       {meta.shortDesc}
                     </p>
                   </div>
@@ -387,10 +348,10 @@ export function HomePage({
       {/* 12 Categories Overview Grid */}
       <section aria-labelledby="categories-overview-heading" className="space-y-4">
         <div>
-          <h2 id="categories-overview-heading" className="text-xl font-black uppercase tracking-tight">
+          <h2 id="categories-overview-heading" className="text-xl font-semibold tracking-tight">
             {t('home.categoriesHeading')}
           </h2>
-          <p className="text-sm text-[var(--ink-muted)]">{t('home.categoriesSub')}</p>
+          <p className="text-sm text-[var(--ink-muted)] mt-0.5">{t('home.categoriesSub')}</p>
         </div>
 
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
@@ -401,33 +362,34 @@ export function HomePage({
                 key={cat.id}
                 type="button"
                 onClick={() => onNavigate(`/${cat.id}/`)}
-                className="p-4 text-start bg-[var(--surface)] jk-tactile cursor-pointer flex flex-col justify-between gap-3"
-                style={{ borderRadius: 'var(--radius-md)' }}
+                className="p-5 text-start bg-[var(--surface)] jk-tactile rounded-2xl cursor-pointer flex flex-col justify-between gap-3 group"
               >
                 <div className="flex items-start justify-between gap-3">
-                  <div className="flex items-center gap-2.5">
+                  <div className="flex items-center gap-3">
                     <span
-                      className="w-9 h-9 shrink-0 inline-flex items-center justify-center"
+                      className="w-10 h-10 shrink-0 inline-flex items-center justify-center rounded-xl transition-transform group-hover:scale-105"
                       style={{
                         backgroundColor: cat.accentVar,
-                        color: '#111111',
-                        border: '2px solid #111111',
-                        borderRadius: 'var(--radius-sm)'
+                        color: '#1f1f1f'
                       }}
                     >
-                      <CategoryIcon category={cat.id} className="w-4 h-4" />
+                      <CategoryIcon category={cat.id} className="w-5 h-5" />
                     </span>
-                    <h3 className="text-base font-extrabold uppercase tracking-tight">
+                    <h3 className="text-base font-semibold tracking-tight group-hover:text-[var(--primary)] transition-colors">
                       {t(`categories.${cat.id}.name`)}
                     </h3>
                   </div>
-                  <span className="font-mono-jk text-xs font-bold px-2 py-0.5 bg-[var(--bg-subtle)] rounded border border-[var(--ink)]">
+                  <span className="text-xs font-medium px-2.5 py-0.5 bg-[var(--bg-subtle)] text-[var(--ink-muted)] rounded-full tabular-nums">
                     {count}
                   </span>
                 </div>
                 <p className="text-xs text-[var(--ink-muted)] leading-relaxed">
                   {t(`categories.${cat.id}.description`)}
                 </p>
+                <span className="inline-flex items-center gap-1 text-xs font-medium text-[var(--primary)] pt-0.5">
+                  <span>{t('nav.openCategory', { name: t(`categories.${cat.id}.name`) })}</span>
+                  <ArrowRight className="w-3.5 h-3.5 transition-transform group-hover:translate-x-0.5" aria-hidden="true" />
+                </span>
               </button>
             );
           })}

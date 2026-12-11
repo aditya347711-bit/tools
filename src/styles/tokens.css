@@ -3,51 +3,97 @@
 :root,
 [data-theme="light"] {
   color-scheme: light;
-  --bg: #f4f0e8;
-  --bg-subtle: #eae4d7;
+  --bg: #f8fafd;
+  --bg-subtle: #eef2f9;
   --surface: #ffffff;
-  --surface-raised: #fffdf8;
-  --ink: #111111;
-  --ink-muted: #4a4740;
-  --ink-on-accent: #111111;
-  --border-width: 2px;
-  --border: 2px solid var(--ink);
-  --border-on-accent: 2px solid #111111;
-  --radius-sm: 6px;
-  --radius-md: 10px;
-  --radius-lg: 14px;
-  --shadow-sm: 2px 2px 0 var(--ink);
-  --shadow-md: 4px 4px 0 var(--ink);
-  --shadow-lg: 6px 6px 0 var(--ink);
+  --surface-raised: #f3f6fc;
+  --surface-hover: #f1f5fb;
+  --ink: #1f1f1f;
+  --ink-muted: #444746;
+  --ink-subtle: #747775;
+  --ink-on-accent: #1f1f1f;
 
-  --accent-yellow: #ffd84d;
-  --accent-mint: #6ee7b7;
-  --accent-coral: #ff6b5e;
-  --accent-pink: #ff5c8a;
-  --accent-blue: #5b7cfa;
-  --accent-sky: #7fd8ff;
-  --accent-lime: #b8f34a;
-  --accent-lavender: #c4b5fd;
-  --accent-orange: #ffa94d;
+  --primary: #1a73e8;
+  --primary-hover: #1557b0;
+  --primary-ink: #ffffff;
+  --primary-container: #d3e3fd;
+  --primary-container-ink: #041e49;
 
-  --font-sans: 'Space Grotesk Variable', 'Noto Sans Variable', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --border-color: #e0e3e7;
+  --border-strong: #c4c7c5;
+  --border-width: 1px;
+  --border: 1px solid var(--border-color);
+  --border-on-accent: 1px solid rgba(31, 31, 31, 0.08);
+
+  --radius-sm: 8px;
+  --radius-md: 16px;
+  --radius-lg: 24px;
+  --radius-pill: 9999px;
+
+  --shadow-sm: 0 1px 2px rgba(60, 64, 67, 0.1), 0 1px 3px 1px rgba(60, 64, 67, 0.06);
+  --shadow-md: 0 2px 6px rgba(60, 64, 67, 0.12), 0 6px 16px 2px rgba(60, 64, 67, 0.08);
+  --shadow-lg: 0 8px 24px rgba(60, 64, 67, 0.16), 0 2px 6px rgba(60, 64, 67, 0.08);
+
+  --accent-yellow: #fef7e0;
+  --accent-mint: #e6f4ea;
+  --accent-coral: #fce8e6;
+  --accent-pink: #fce4ec;
+  --accent-blue: #e8f0fe;
+  --accent-sky: #e1f5fe;
+  --accent-lime: #eef7e3;
+  --accent-lavender: #f3e8fd;
+  --accent-orange: #fff0e0;
+
+  --pill-mint-bg: #e6f4ea;
+  --pill-mint-ink: #137333;
+  --pill-blue-bg: #e8f0fe;
+  --pill-blue-ink: #1967d2;
+
+  --font-sans: 'Noto Sans Variable', 'Space Grotesk Variable', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
   --font-mono: 'JetBrains Mono Variable', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
 }
 
 [data-theme="dark"] {
   color-scheme: dark;
-  --bg: #141413;
-  --bg-subtle: #1c1c1a;
-  --surface: #222220;
-  --surface-raised: #2a2a27;
-  --ink: #f4f0e8;
-  --ink-muted: #b5afa2;
-  --ink-on-accent: #111111;
-  --border: 2px solid #f4f0e8;
-  --border-on-accent: 2px solid #111111;
-  --shadow-sm: 2px 2px 0 #000000;
-  --shadow-md: 4px 4px 0 #000000;
-  --shadow-lg: 6px 6px 0 #000000;
+  --bg: #131314;
+  --bg-subtle: #1e1f20;
+  --surface: #1b1c1e;
+  --surface-raised: #282a2c;
+  --surface-hover: #2d2f31;
+  --ink: #e3e3e3;
+  --ink-muted: #c4c7c5;
+  --ink-subtle: #8e918f;
+  --ink-on-accent: #1f1f1f;
+
+  --primary: #8ab4f8;
+  --primary-hover: #aecbfa;
+  --primary-ink: #062e6f;
+  --primary-container: #004a77;
+  --primary-container-ink: #c2e7ff;
+
+  --border-color: #333537;
+  --border-strong: #444746;
+  --border: 1px solid var(--border-color);
+  --border-on-accent: 1px solid rgba(255, 255, 255, 0.1);
+
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.35), 0 1px 3px 1px rgba(0, 0, 0, 0.25);
+  --shadow-md: 0 4px 10px rgba(0, 0, 0, 0.42), 0 1px 3px rgba(0, 0, 0, 0.28);
+  --shadow-lg: 0 10px 28px rgba(0, 0, 0, 0.55), 0 4px 10px rgba(0, 0, 0, 0.35);
+
+  --accent-yellow: #fef3c7;
+  --accent-mint: #d1fae5;
+  --accent-coral: #fee2e2;
+  --accent-pink: #fce7f3;
+  --accent-blue: #dbeafe;
+  --accent-sky: #e0f2fe;
+  --accent-lime: #ecfccb;
+  --accent-lavender: #ede9fe;
+  --accent-orange: #ffedd5;
+
+  --pill-mint-bg: rgba(129, 201, 149, 0.16);
+  --pill-mint-ink: #81c995;
+  --pill-blue-bg: rgba(138, 180, 248, 0.16);
+  --pill-blue-ink: #a8c7fa;
 }
 
 @layer base {
@@ -62,6 +108,7 @@
     color: var(--ink);
     font-family: var(--font-sans);
     -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
     overflow-x: hidden;
   }
 
@@ -73,6 +120,7 @@
     font-family: var(--font-sans);
     text-align: start;
     overflow-x: hidden;
+    line-height: 1.5;
   }
 
   a {
@@ -87,7 +135,7 @@
   }
 
   :focus-visible {
-    outline: 3px solid var(--accent-blue);
+    outline: 2px solid var(--primary);
     outline-offset: 2px;
   }
 }
@@ -96,12 +144,13 @@
   font-family: var(--font-mono);
 }
 
+/* Google Material 3 Surface Cards */
 .jk-surface {
   background-color: var(--surface);
   color: var(--ink);
   border: var(--border);
   border-radius: var(--radius-md);
-  box-shadow: var(--shadow-md);
+  box-shadow: var(--shadow-sm);
 }
 
 .jk-surface-lg {
@@ -109,119 +158,193 @@
   color: var(--ink);
   border: var(--border);
   border-radius: var(--radius-lg);
-  box-shadow: var(--shadow-lg);
+  box-shadow: var(--shadow-md);
 }
 
+/* Smooth Material Elevation & State Layer */
 .jk-tactile {
   border: var(--border);
-  box-shadow: var(--shadow-md);
-  transition: transform 120ms ease, box-shadow 120ms ease, background-color 120ms ease;
+  box-shadow: var(--shadow-sm);
+  transition: transform 160ms cubic-bezier(0.2, 0, 0, 1),
+    box-shadow 160ms cubic-bezier(0.2, 0, 0, 1),
+    background-color 160ms ease,
+    border-color 160ms ease;
 }
 
 .jk-tactile:hover:not(:disabled) {
-  transform: translate(-1px, -1px);
-  box-shadow: var(--shadow-lg);
+  transform: translateY(-1px);
+  box-shadow: var(--shadow-md);
+  border-color: var(--border-strong);
 }
 
 .jk-tactile:active:not(:disabled) {
-  transform: translate(2px, 2px);
-  box-shadow: none;
+  transform: scale(0.99);
+  box-shadow: var(--shadow-sm);
 }
 
 .jk-tactile-sm {
   border: var(--border);
-  box-shadow: var(--shadow-sm);
-  transition: transform 120ms ease, box-shadow 120ms ease, background-color 120ms ease;
+  box-shadow: 0 1px 2px rgba(60, 64, 67, 0.06);
+  transition: background-color 140ms ease,
+    box-shadow 140ms ease,
+    border-color 140ms ease,
+    transform 120ms ease;
 }
 
 .jk-tactile-sm:hover:not(:disabled) {
-  transform: translate(-1px, -1px);
-  box-shadow: var(--shadow-md);
+  background-color: var(--surface-hover);
+  box-shadow: var(--shadow-sm);
+  border-color: var(--border-strong);
 }
 
 .jk-tactile-sm:active:not(:disabled) {
-  transform: translate(2px, 2px);
-  box-shadow: none;
+  transform: scale(0.985);
 }
 
+/* Google Primary & Tonal Pill Buttons */
+.g-btn-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  background-color: var(--primary);
+  color: var(--primary-ink);
+  border: 1px solid transparent;
+  border-radius: var(--radius-pill);
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 150ms ease, box-shadow 150ms ease, transform 120ms ease;
+}
+
+.g-btn-primary:hover:not(:disabled) {
+  background-color: var(--primary-hover);
+  box-shadow: var(--shadow-sm);
+}
+
+.g-btn-primary:active:not(:disabled) {
+  transform: scale(0.985);
+}
+
+.g-btn-tonal {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  background-color: var(--primary-container);
+  color: var(--primary-container-ink);
+  border: 1px solid transparent;
+  border-radius: var(--radius-pill);
+  font-weight: 600;
+  cursor: pointer;
+  transition: filter 150ms ease, box-shadow 150ms ease, transform 120ms ease;
+}
+
+.g-btn-tonal:hover:not(:disabled) {
+  filter: brightness(0.96);
+  box-shadow: var(--shadow-sm);
+}
+
+.g-btn-outlined {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  background-color: var(--surface);
+  color: var(--ink);
+  border: var(--border);
+  border-radius: var(--radius-pill);
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 150ms ease, border-color 150ms ease, box-shadow 150ms ease;
+}
+
+.g-btn-outlined:hover:not(:disabled) {
+  background-color: var(--surface-hover);
+  border-color: var(--border-strong);
+}
+
+/* Keycaps */
 .jk-keycap {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  min-width: 1.45rem;
-  height: 1.45rem;
+  min-width: 1.4rem;
+  height: 1.4rem;
   padding-inline: 0.35rem;
   font-family: var(--font-mono);
-  font-size: 0.7rem;
-  font-weight: 700;
+  font-size: 0.68rem;
+  font-weight: 600;
   line-height: 1;
-  background-color: var(--surface);
-  color: var(--ink);
-  border: 1.5px solid var(--ink);
-  border-radius: 5px;
-  box-shadow: 1.5px 1.5px 0 var(--ink);
+  background-color: var(--surface-raised);
+  color: var(--ink-muted);
+  border: 1px solid var(--border-color);
+  border-radius: 6px;
 }
 
+/* Status Pills */
 .jk-pill {
   display: inline-flex;
   align-items: center;
   gap: 0.4rem;
-  padding-block: 0.28rem;
-  padding-inline: 0.65rem;
-  border: var(--border);
-  border-radius: var(--radius-sm);
-  font-family: var(--font-mono);
+  padding-block: 0.3rem;
+  padding-inline: 0.75rem;
+  border: 1px solid transparent;
+  border-radius: var(--radius-pill);
   font-size: 0.75rem;
-  font-weight: 700;
-  line-height: 1.2;
+  font-weight: 600;
+  line-height: 1.25;
 }
 
 .jk-pill-mint {
-  background-color: var(--accent-mint);
-  color: var(--ink-on-accent);
-  border: var(--border-on-accent);
+  background-color: var(--pill-mint-bg);
+  color: var(--pill-mint-ink);
 }
 
 .jk-pill-yellow {
-  background-color: var(--accent-yellow);
-  color: var(--ink-on-accent);
-  border: var(--border-on-accent);
+  background-color: var(--pill-blue-bg);
+  color: var(--pill-blue-ink);
 }
 
+/* Clean Google Drive-inspired Dropzone */
 .jk-dropzone-striped {
-  background-color: var(--accent-yellow);
-  color: var(--ink-on-accent);
-  border: var(--border-on-accent);
+  background-color: var(--surface);
+  color: var(--ink);
+  border: 1.5px dashed var(--border-strong);
   border-radius: var(--radius-lg);
-  box-shadow: 6px 6px 0 #111111;
-  background-image: repeating-linear-gradient(
-    -45deg,
-    transparent,
-    transparent 14px,
-    rgba(17, 17, 17, 0.055) 14px,
-    rgba(17, 17, 17, 0.055) 28px
-  );
-  transition: transform 140ms ease, box-shadow 140ms ease;
+  box-shadow: var(--shadow-sm);
+  transition: transform 160ms ease, box-shadow 160ms ease, border-color 160ms ease, background-color 160ms ease;
+}
+
+.jk-dropzone-striped:hover {
+  border-color: var(--primary);
+  box-shadow: var(--shadow-md);
 }
 
 .jk-dropzone-striped[data-drag-over="true"] {
-  transform: translate(-2px, -2px);
-  box-shadow: 8px 8px 0 #111111;
+  border-color: var(--primary);
+  background-color: var(--surface-raised);
+  box-shadow: var(--shadow-lg);
+  transform: scale(1.005);
 }
 
+/* Highlighted Hero Accent */
 .jk-browser-highlight {
   display: inline-block;
-  background-color: var(--accent-yellow);
-  color: var(--ink-on-accent);
-  border: var(--border-on-accent);
-  border-radius: var(--radius-sm);
-  box-shadow: 3px 3px 0 #111111;
-  padding-block: 0.02em;
-  padding-inline: 0.28em;
-  transform: rotate(-1.2deg);
+  background: linear-gradient(135deg, #1a73e8 0%, #4285f4 55%, #0b57d0 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  padding-inline: 0.05em;
 }
 
-/* Native <dialog> modal styles */
+[data-theme="dark"] .jk-browser-highlight {
+  background: linear-gradient(135deg, #8ab4f8 0%, #a8c7fa 55%, #7fcfff 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Native <dialog> Modal */
 dialog.jk-dialog {
   margin: auto;
   padding: 0;
@@ -230,22 +353,23 @@ dialog.jk-dialog {
   background-color: var(--surface);
   color: var(--ink);
   box-shadow: var(--shadow-lg);
-  width: min(92vw, 40rem);
-  max-width: min(92vw, 40rem);
+  width: min(92vw, 42rem);
+  max-width: min(92vw, 42rem);
   max-height: min(86vh, 46rem);
   overflow: hidden;
   overscroll-behavior: contain;
 }
 
 dialog.jk-dialog::backdrop {
-  background-color: rgba(17, 17, 17, 0.56);
-  backdrop-filter: blur(2px);
+  background-color: rgba(15, 23, 42, 0.45);
+  backdrop-filter: blur(4px);
 }
 
 dialog.jk-dialog:not([open]) {
   display: none;
 }
 
+/* App Layout Shell */
 .jk-app-shell {
   display: flex;
   min-height: 100vh;
@@ -254,7 +378,7 @@ dialog.jk-dialog:not([open]) {
 }
 
 .jk-sidebar {
-  width: 248px;
+  width: 264px;
   flex-shrink: 0;
   background-color: var(--bg-subtle);
   border-inline-end: var(--border);
@@ -264,16 +388,17 @@ dialog.jk-dialog:not([open]) {
   position: sticky;
   inset-block-start: 0;
   z-index: 20;
-  transition: width 150ms ease;
+  transition: width 180ms cubic-bezier(0.2, 0, 0, 1);
 }
 
 .jk-sidebar[data-collapsed="true"] {
-  width: 72px;
+  width: 76px;
 }
 
 .jk-topbar {
-  min-height: 56px;
-  background-color: var(--surface);
+  min-height: 64px;
+  background-color: color-mix(in srgb, var(--surface) 92%, transparent);
+  backdrop-filter: blur(12px);
   border-block-end: var(--border);
   padding-inline: 1rem;
   padding-block: 0.5rem;
@@ -286,6 +411,12 @@ dialog.jk-dialog:not([open]) {
   z-index: 15;
 }
 
+@media (min-width: 640px) {
+  .jk-topbar {
+    padding-inline: 1.5rem;
+  }
+}
+
 .jk-main-column {
   flex: 1 1 auto;
   min-width: 0;
@@ -296,7 +427,7 @@ dialog.jk-dialog:not([open]) {
 
 .jk-scroll-area {
   scrollbar-width: thin;
-  scrollbar-color: var(--ink-muted) transparent;
+  scrollbar-color: var(--border-strong) transparent;
 }
 
 .jk-input {
@@ -305,13 +436,20 @@ dialog.jk-dialog:not([open]) {
   color: var(--ink);
   border: var(--border);
   border-radius: var(--radius-sm);
-  padding-block: 0.55rem;
-  padding-inline: 0.75rem;
+  padding-block: 0.6rem;
+  padding-inline: 0.875rem;
   font-size: 0.925rem;
+  transition: border-color 150ms ease, box-shadow 150ms ease;
+}
+
+.jk-input:focus {
+  outline: none;
+  border-color: var(--primary);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--primary) 18%, transparent);
 }
 
 .jk-input::placeholder {
-  color: var(--ink-muted);
+  color: var(--ink-subtle);
 }
 
 .jk-select {
@@ -319,21 +457,28 @@ dialog.jk-dialog:not([open]) {
   color: var(--ink);
   border: var(--border);
   border-radius: var(--radius-sm);
-  padding-block: 0.4rem;
-  padding-inline: 0.65rem;
-  font-size: 0.85rem;
-  font-weight: 700;
+  padding-block: 0.5rem;
+  padding-inline: 0.75rem;
+  font-size: 0.875rem;
+  font-weight: 500;
   cursor: pointer;
+  transition: border-color 150ms ease;
+}
+
+.jk-select:focus {
+  outline: none;
+  border-color: var(--primary);
 }
 
 .jk-global-drop-overlay {
   position: fixed;
   inset: 0;
   z-index: 60;
-  background-color: rgba(255, 216, 77, 0.92);
-  color: #111111;
-  border: 6px dashed #111111;
-  margin: 0.75rem;
+  background-color: color-mix(in srgb, var(--primary-container) 88%, transparent);
+  backdrop-filter: blur(6px);
+  color: var(--primary-container-ink);
+  border: 3px dashed var(--primary);
+  margin: 1rem;
   border-radius: var(--radius-lg);
   display: grid;
   place-items: center;

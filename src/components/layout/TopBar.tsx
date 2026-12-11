@@ -1,5 +1,5 @@
 import type { ReactNode } from 'react';
-import { Globe, Menu, Moon, Settings, Sun } from 'lucide-react';
+import { ClipboardPaste, FileUp, Globe, Menu, Moon, Search, Settings, Sun } from 'lucide-react';
 import type { LocaleCode, ParsedRoute } from '../../types/tool';
 import { SUPPORTED_LOCALES, useT } from '../../i18n';
 import { toggleLightDarkTheme, usePreferences } from '../../state/preferences';
@@ -40,67 +40,72 @@ export function TopBar({
           type="button"
           onClick={onOpenMobileMenu}
           aria-label={t('topBar.openMenu')}
-          className="lg:hidden p-1.5 jk-tactile-sm bg-[var(--surface)] cursor-pointer shrink-0"
-          style={{ borderRadius: 'var(--radius-sm)' }}
+          className="lg:hidden p-2 rounded-full hover:bg-[var(--surface-hover)] text-[var(--ink-muted)] hover:text-[var(--ink)] cursor-pointer shrink-0 transition-colors"
         >
-          <Menu className="w-4 h-4" aria-hidden="true" />
+          <Menu className="w-5 h-5" aria-hidden="true" />
         </button>
 
         {isToolRoute ? (
           <div className="min-w-0 flex-1">{toolHeaderSlot}</div>
         ) : (
-          <div className="flex items-center gap-3 min-w-0 flex-wrap">
-            <span className="font-mono-jk text-xs font-extrabold tracking-wider uppercase">
+          <div className="flex items-center gap-3 min-w-0 flex-1">
+            <span className="text-xs font-semibold tracking-wide uppercase text-[var(--ink-muted)] shrink-0 hidden sm:inline">
               {viewLabel}
             </span>
-            <span
-              className="hidden sm:inline-block h-4 w-[2px] bg-[var(--ink-muted)] opacity-35"
-              aria-hidden="true"
-            />
-            <div className="hidden md:flex items-center gap-3 text-xs font-medium text-[var(--ink-muted)]">
-              <button
-                type="button"
-                onClick={onOpenCommandPalette}
-                className="inline-flex items-center gap-1 cursor-pointer hover:text-[var(--ink)]"
-              >
+
+            {/* Google-style Top Search Pill */}
+            <button
+              type="button"
+              onClick={onOpenCommandPalette}
+              className="flex-1 max-w-md flex items-center justify-between gap-2 px-3.5 py-2 text-xs sm:text-sm bg-[var(--surface-raised)] hover:bg-[var(--surface-hover)] text-[var(--ink-muted)] hover:text-[var(--ink)] rounded-full border border-[var(--border-color)] cursor-pointer transition-colors min-w-0"
+            >
+              <span className="flex items-center gap-2 min-w-0">
+                <Search className="w-4 h-4 shrink-0 text-[var(--primary)]" aria-hidden="true" />
+                <span className="truncate">{t('nav.searchPlaceholder')}</span>
+              </span>
+              <span className="hidden sm:inline-flex items-center gap-1 shrink-0">
                 <kbd className="jk-keycap">⌘</kbd>
                 <kbd className="jk-keycap">K</kbd>
-                <span>{t('topBar.searchHint')}</span>
-              </button>
+              </span>
+            </button>
+
+            <div className="hidden xl:flex items-center gap-1.5 text-xs font-medium text-[var(--ink-muted)] shrink-0">
               <button
                 type="button"
                 onClick={onOpenFilePicker}
-                className="inline-flex items-center gap-1 cursor-pointer hover:text-[var(--ink)]"
+                className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-full hover:bg-[var(--surface-hover)] hover:text-[var(--ink)] cursor-pointer transition-colors"
+                title={t('topBar.openFileHint')}
               >
-                <kbd className="jk-keycap">⌘</kbd>
-                <kbd className="jk-keycap">O</kbd>
+                <FileUp className="w-3.5 h-3.5" aria-hidden="true" />
                 <span>{t('topBar.openFileHint')}</span>
+                <kbd className="jk-keycap">⌘O</kbd>
               </button>
               <button
                 type="button"
                 onClick={onTriggerPaste}
-                className="inline-flex items-center gap-1 cursor-pointer hover:text-[var(--ink)]"
+                className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-full hover:bg-[var(--surface-hover)] hover:text-[var(--ink)] cursor-pointer transition-colors"
+                title={t('topBar.pasteHint')}
               >
-                <kbd className="jk-keycap">⌘</kbd>
-                <kbd className="jk-keycap">V</kbd>
+                <ClipboardPaste className="w-3.5 h-3.5" aria-hidden="true" />
                 <span>{t('topBar.pasteHint')}</span>
+                <kbd className="jk-keycap">⌘V</kbd>
               </button>
             </div>
           </div>
         )}
       </div>
 
-      <div className="flex items-center gap-2 shrink-0">
+      <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
         {toolActionsSlot}
 
-        <label className="hidden sm:inline-flex items-center gap-1.5 bg-[var(--surface)] px-2 py-1 jk-tactile-sm cursor-pointer" style={{ borderRadius: 'var(--radius-sm)' }}>
-          <Globe className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+        <label className="hidden sm:inline-flex items-center gap-1.5 bg-[var(--surface-raised)] hover:bg-[var(--surface-hover)] px-2.5 py-1.5 rounded-full border border-[var(--border-color)] cursor-pointer transition-colors">
+          <Globe className="w-3.5 h-3.5 shrink-0 text-[var(--ink-muted)]" aria-hidden="true" />
           <span className="sr-only">{t('topBar.languageLabel')}</span>
           <select
             aria-label={t('topBar.languageLabel')}
             value={locale}
             onChange={(e) => onChangeLocale(e.target.value as LocaleCode)}
-            className="bg-transparent font-mono-jk text-xs font-bold uppercase focus:outline-none cursor-pointer"
+            className="bg-transparent text-xs font-medium focus:outline-none cursor-pointer"
           >
             {SUPPORTED_LOCALES.map((loc) => (
               <option key={loc.code} value={loc.code}>
@@ -110,9 +115,9 @@ export function TopBar({
           </select>
         </label>
 
-        <span className="jk-pill jk-pill-mint" title="100% local execution">
+        <span className="jk-pill jk-pill-mint hidden md:inline-flex" title="100% local execution">
           <span
-            className="w-2 h-2 rounded-full bg-[#111111] inline-block"
+            className="w-2 h-2 rounded-full bg-current inline-block"
             aria-hidden="true"
           />
           <span>{t('topBar.localPill')}</span>
@@ -124,8 +129,7 @@ export function TopBar({
           aria-label={t('topBar.toggleTheme')}
           title={t('topBar.toggleTheme')}
           data-testid="theme-toggle"
-          className="p-1.5 bg-[var(--surface)] jk-tactile-sm cursor-pointer"
-          style={{ borderRadius: 'var(--radius-sm)' }}
+          className="p-2 rounded-full hover:bg-[var(--surface-hover)] text-[var(--ink-muted)] hover:text-[var(--ink)] cursor-pointer transition-colors"
         >
           {resolvedTheme === 'dark' ? (
             <Sun className="w-4 h-4" aria-hidden="true" />
@@ -139,8 +143,7 @@ export function TopBar({
           onClick={() => onNavigate('/settings/')}
           aria-label={t('topBar.settingsLabel')}
           title={t('topBar.settingsLabel')}
-          className="p-1.5 bg-[var(--surface)] jk-tactile-sm cursor-pointer"
-          style={{ borderRadius: 'var(--radius-sm)' }}
+          className="p-2 rounded-full hover:bg-[var(--surface-hover)] text-[var(--ink-muted)] hover:text-[var(--ink)] cursor-pointer transition-colors"
         >
           <Settings className="w-4 h-4" aria-hidden="true" />
         </button>

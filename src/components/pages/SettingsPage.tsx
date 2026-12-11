@@ -32,22 +32,22 @@ export function SettingsPage({
   };
 
   return (
-    <div className="px-4 sm:px-8 py-6 sm:py-8 max-w-4xl mx-auto space-y-6">
+    <div className="px-4 sm:px-8 py-6 sm:py-8 max-w-3xl mx-auto space-y-6">
       <header className="space-y-1">
-        <h1 className="text-2xl sm:text-4xl font-black uppercase tracking-tight">
+        <h1 className="text-2xl sm:text-3xl font-semibold tracking-tight">
           {t('pages.settings.title')}
         </h1>
-        <p className="text-sm sm:text-base text-[var(--ink-muted)]">
+        <p className="text-sm text-[var(--ink-muted)]">
           {t('pages.settings.subtitle')}
         </p>
       </header>
 
       {/* Theme */}
-      <section className="p-5 sm:p-6 bg-[var(--surface)] jk-surface space-y-3">
-        <h2 className="text-base font-extrabold uppercase tracking-tight">
+      <section className="p-6 jk-surface space-y-3">
+        <h2 className="text-base font-semibold tracking-tight">
           {t('pages.settings.appearanceTitle')}
         </h2>
-        <div className="grid grid-cols-3 gap-3 max-w-md">
+        <div className="grid grid-cols-3 gap-2.5 max-w-md">
           {themes.map(({ mode, label, icon: Icon }) => {
             const active = theme === mode;
             return (
@@ -56,12 +56,11 @@ export function SettingsPage({
                 type="button"
                 onClick={() => setTheme(mode)}
                 aria-pressed={active}
-                className="flex items-center justify-center gap-2 px-3 py-2.5 text-sm font-extrabold jk-tactile-sm cursor-pointer"
+                className="flex items-center justify-center gap-2 px-3 py-2.5 text-sm font-medium rounded-full cursor-pointer transition-all"
                 style={{
-                  borderRadius: 'var(--radius-sm)',
-                  backgroundColor: active ? 'var(--accent-yellow)' : 'var(--bg-subtle)',
-                  color: active ? '#111111' : 'var(--ink)',
-                  border: active ? '2px solid #111111' : 'var(--border)'
+                  backgroundColor: active ? 'var(--primary-container)' : 'var(--bg-subtle)',
+                  color: active ? 'var(--primary-container-ink)' : 'var(--ink)',
+                  border: active ? '1px solid var(--primary)' : '1px solid transparent'
                 }}
               >
                 <Icon className="w-4 h-4" aria-hidden="true" />
@@ -73,8 +72,8 @@ export function SettingsPage({
       </section>
 
       {/* Language */}
-      <section className="p-5 sm:p-6 bg-[var(--surface)] jk-surface space-y-3">
-        <h2 className="text-base font-extrabold uppercase tracking-tight">
+      <section className="p-6 jk-surface space-y-3">
+        <h2 className="text-base font-semibold tracking-tight">
           {t('pages.settings.languageTitle')}
         </h2>
         <p className="text-xs text-[var(--ink-muted)]">{t('pages.settings.languageHint')}</p>
@@ -93,25 +92,25 @@ export function SettingsPage({
       </section>
 
       {/* Workspace */}
-      <section className="p-5 sm:p-6 bg-[var(--surface)] jk-surface space-y-4">
-        <h2 className="text-base font-extrabold uppercase tracking-tight">
+      <section className="p-6 jk-surface space-y-4">
+        <h2 className="text-base font-semibold tracking-tight">
           {t('pages.settings.workspaceTitle')}
         </h2>
 
         <label className="flex items-center justify-between gap-4 cursor-pointer">
-          <span className="text-sm font-semibold">{t('pages.settings.sidebarLabel')}</span>
+          <span className="text-sm font-medium">{t('pages.settings.sidebarLabel')}</span>
           <input
             type="checkbox"
             checked={sidebarCollapsed}
             onChange={(e) => setSidebarCollapsed(e.target.checked)}
-            className="w-5 h-5 accent-[#111111] cursor-pointer"
+            className="w-4.5 h-4.5 accent-[var(--primary)] cursor-pointer"
           />
         </label>
       </section>
 
       {/* Data Wipe */}
-      <section className="p-5 sm:p-6 bg-[var(--surface)] jk-surface space-y-3">
-        <h2 className="text-base font-extrabold uppercase tracking-tight">
+      <section className="p-6 jk-surface space-y-3">
+        <h2 className="text-base font-semibold tracking-tight">
           {t('pages.settings.dataTitle')}
         </h2>
         <p className="text-xs text-[var(--ink-muted)]">{t('pages.settings.dataDesc')}</p>
@@ -120,20 +119,14 @@ export function SettingsPage({
           <button
             type="button"
             onClick={handleClear}
-            className="inline-flex items-center gap-2 px-4 py-2.5 text-sm font-extrabold jk-tactile-sm cursor-pointer"
-            style={{
-              backgroundColor: 'var(--accent-coral)',
-              color: '#111111',
-              border: '2px solid #111111',
-              borderRadius: 'var(--radius-sm)'
-            }}
+            className="inline-flex items-center gap-2 px-4 py-2 text-xs font-semibold rounded-full bg-[#fce8e6] text-[#c5221f] hover:brightness-95 cursor-pointer transition-all"
           >
             <Trash2 className="w-4 h-4" aria-hidden="true" />
-            <span>{t('pages.settings.clearDataBtn')}</span>
+            <span>{t('pages.settings.clearAllBtn')}</span>
           </button>
 
           {cleared && (
-            <span className="jk-pill jk-pill-mint">{t('pages.settings.clearedNotice')}</span>
+            <span className="jk-pill jk-pill-mint">{t('pages.settings.clearAllDone')}</span>
           )}
         </div>
       </section>
