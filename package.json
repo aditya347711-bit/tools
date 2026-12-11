@@ -3,7 +3,6 @@
   "version": "1.0.0",
   "private": true,
   "type": "module",
-  "license": "MIT",
   "scripts": {
     "dev": "next dev",
     "stage:pdfjs": "node scripts/stage-pdfjs-assets.mjs",

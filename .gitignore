@@ -7,7 +7,10 @@ node_modules/
 /.next/
 /out/
 /build/
+/dist/
 .vercel/
+.turbo/
+.cache/
 *.tsbuildinfo
 next-env.d.ts
 
@@ -16,20 +19,30 @@ next-env.d.ts
 /public/pdfjs/
 /public/sw.js
 
-# testing
+# testing & coverage
 /test-results/
 /playwright-report/
+/blob-report/
 /coverage/
 
 # env & logs
 .env
 .env*.local
+*.log
 npm-debug.log*
 yarn-debug.log*
 yarn-error.log*
 pnpm-debug.log*
 
-# os / misc
+# editors & OS
+.vscode/*
+!.vscode/extensions.json
+.idea/
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
 .DS_Store
 Thumbs.db
 *.zip

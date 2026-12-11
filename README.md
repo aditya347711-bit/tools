@@ -19,7 +19,6 @@ An independent browser toolbox inspired by [Abhinav Jha’s Jellykit](https://je
 - [Static Export (GitHub Pages / Static Hosting)](#static-export-github-pages--static-hosting)
 - [Testing & Verification](#testing--verification)
 - [Privacy & Local Storage](#privacy--local-storage)
-- [License](#license)
 
 ---
 
@@ -232,9 +231,3 @@ No files, text inputs, keys, or analytics leave your browser. Only optional clie
 - `IndexedDB` (`jellykit-local-db`): optional local stores (`recentFiles`, `latexProjects`, `texCache`)
 
 You can clear all stored preferences and local data anytime from `/settings/`.
-
----
-
-## License
-
-[MIT](./LICENSE)
